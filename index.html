@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1a0c08">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Wordslates</title>
+  <link rel="preload" href="assets/fonts/bitter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage" class="stage">
+      <!-- Header, marquee board frame and chest are artwork; everything on top is live. -->
+      <img class="stage-top" src="assets/img/stage-top.webp" alt="" draggable="false">
+      <button class="hit menu" aria-label="Menu"></button>
+      <button class="hit settings" aria-label="Settings"></button>
+      <div id="board" class="board" role="list" aria-label="Hidden words"></div>
+
+      <section id="workbench" class="workbench">
+        <div class="label-bar">
+          <span id="label-left"></span>
+          <span id="label-right"></span>
+        </div>
+        <div class="rack"><div id="rack-tiles" class="rack-tiles"></div></div>
+        <div id="keyboard" class="keyboard" aria-label="Letters"></div>
+        <div class="controls">
+          <button id="btn-clear" class="btn gold clear"><span class="icon">✕</span>Clear</button>
+          <button id="btn-submit" class="btn green submit">Submit</button>
+          <button id="btn-back" class="btn gold back">
+            <svg class="icon" viewBox="0 0 30 22" aria-hidden="true"><path d="M9 2h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9L1 11z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 7l8 8M21 7l-8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Backspace
+          </button>
+        </div>
+        <div class="counters">
+          <div class="pill score"><span class="k">Score</span><span id="score" class="v">0</span></div>
+          <div class="pill coins"><img src="assets/img/coins-icon.png" alt=""><span class="k">Coins</span><span id="coins" class="v">0</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
