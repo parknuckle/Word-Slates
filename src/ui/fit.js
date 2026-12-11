@@ -1,20 +1,24 @@
-// Scale the 844x1420 stage to fit the phone's visible area, centred.
-export const STAGE_W = 844;
-export const STAGE_H = 1420;
-
-export function fitStage(viewport, stage) {
+// Scale a stage drawn in artwork pixels to fit the phone's visible area.
+//   fixed stage:    scaled to fit, centred (spare space shows the backdrop)
+//   flexible stage: scaled to fit its width (or minimum height), then made
+//                   taller so it fills the screen; bottom-anchored parts move down.
+export function fitStage(stage, { w, h, flexible = false }) {
   const fit = () => {
-    const r = viewport.getBoundingClientRect();
-    const cs = getComputedStyle(viewport);
-    const w = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const h = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const s = Math.min(w / STAGE_W, h / STAGE_H);
-    const x = parseFloat(cs.paddingLeft) + (w - STAGE_W * s) / 2;
-    // Any spare height goes mostly below the stage so the logo stays near the top.
-    const y = parseFloat(cs.paddingTop) + (h - STAGE_H * s) * 0.35;
+    const vv = window.visualViewport;
+    const vw = vv ? vv.width : innerWidth;
+    const vh = vv ? vv.height : innerHeight;
+    const cs = getComputedStyle(document.documentElement);
+    const safe = (p) => parseFloat(cs.getPropertyValue(`--safe-${p}`)) || 0;
+    const top = safe('top'), bottom = safe('bottom');
+    const aw = vw, ah = vh - top - bottom;
+    const s = Math.min(aw / w, ah / h);
+    const sh = flexible ? ah / s : h;
+    stage.style.height = `${sh}px`;
+    const x = (aw - w * s) / 2;
+    const y = top + (ah - sh * s) / 2;
     stage.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
   };
   fit();
   addEventListener('resize', fit);
-  visualViewport?.addEventListener('resize', fit);
+  window.visualViewport?.addEventListener('resize', fit);
 }

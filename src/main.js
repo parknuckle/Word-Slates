@@ -1,73 +1,223 @@
 import { LEVELS } from './data/levels.js';
 import * as L from './game/level.js';
 import { fitStage } from './ui/fit.js';
-import { renderBoard, renderHistory } from './ui/board.js';
-import { buildKeyboard, renderWorkbench, renderCounters } from './ui/workbench.js';
+import { renderBoard } from './ui/board.js';
+import { buildKeyboard, renderSolve } from './ui/solve.js';
+import { createDialog } from './ui/dialog.js';
 
 const $ = (id) => document.getElementById(id);
 const dom = {
-  stage: $('stage'), board: $('board'), history: $('history'), labelBar: document.querySelector('.label-bar'),
-  labelLeft: $('label-left'), labelRight: $('label-right'), rack: $('rack-tiles'),
-  keyboard: $('keyboard'), controls: document.querySelector('.controls'),
-  submit: $('btn-submit'), score: $('score'), coins: $('coins'),
+  mainView: $('main-view'), solveView: $('solve-view'),
+  board: $('board'), prompt: $('main-prompt'),
+  rows: $('guess-rows'), rack: $('rack-tiles'), keyboard: $('keyboard'),
+  submit: $('btn-submit'), clear: $('btn-clear'), back: $('btn-back'),
+  banner: $('banner'),
+  counters: [[$('main-score'), $('main-coins')], [$('solve-score'), $('solve-coins')]],
 };
+const dialog = createDialog($('dialog'));
 
 const state = L.createLevelState(LEVELS[0]);
-let ui = {};
-let score = 0, coins = 0; // scoring arrives in Checkpoint 5
+let ui = {}; // transient Solve Mode flags: { reveal, busy }
+let view = 'main';
 
-function render() {
-  renderBoard(dom.board, state, onSelect);
-  renderHistory(dom.history, state);
-  renderWorkbench(dom, state, ui);
-  renderCounters(dom, score, coins);
+const word = () => state.words[state.selected];
+const s = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+// ---------- rendering ----------
+function renderCounters() {
+  for (const [sc, co] of dom.counters) {
+    sc.textContent = state.score.toLocaleString();
+    co.textContent = state.coins.toLocaleString();
+  }
 }
 
-function onSelect(i) {
-  if (ui.busy) return;
-  if (state.selected === i) L.deselect(state);
-  else L.selectWord(state, i);
+function renderMain(opts) {
+  renderBoard(dom.board, state, openWord, opts);
+  dom.prompt.textContent = L.allAttempted(state)
+    ? 'All words attempted! The mystery round comes next.'
+    : 'Tap a word to solve it';
+  renderCounters();
+}
+
+function renderSolveView() {
+  renderSolve(dom, state, onBonusTap, ui);
+  renderCounters();
+}
+
+function show(next) {
+  view = next;
+  dom.mainView.classList.toggle('active', next === 'main');
+  dom.solveView.classList.toggle('active', next === 'solve');
+  dom.mainView.setAttribute('aria-hidden', String(next !== 'main'));
+  dom.solveView.setAttribute('aria-hidden', String(next !== 'solve'));
+}
+
+// ---------- navigation ----------
+function openWord(i) {
+  if (!L.selectWord(state, i)) return;
   ui = {};
-  render();
+  renderSolveView();
+  show('solve');
+  if (L.needsDecision(word())) setTimeout(offerDecision, 350);
 }
 
+function backToBoard(flash) {
+  dialog.close();
+  L.deselect(state);
+  ui = {};
+  renderMain({ flash });
+  show('main');
+}
+
+// ---------- entry ----------
 function onKey(ch) {
-  if (ui.busy) return;
-  if (L.typeLetter(state, ch)) { ui = {}; render(); }
+  if (view !== 'solve' || ui.busy || dialog.isOpen) return;
+  if (L.typeLetter(state, ch)) renderSolveView();
+}
+function onBackspace() {
+  if (view === 'solve' && !ui.busy && !dialog.isOpen && L.backspace(state)) renderSolveView();
+}
+function onClear() {
+  if (view === 'solve' && !ui.busy && !dialog.isOpen && L.clearInput(state)) renderSolveView();
 }
 
 function onSubmit() {
-  if (ui.busy) return;
-  const w = state.words[state.selected];
-  if (!w) return;
-  if (w.input.length !== w.answer.length) { shake(); return; }
+  if (view !== 'solve' || ui.busy || dialog.isOpen) return;
+  const w = word();
+  if (w.input.length !== w.answer.length) { nudge(dom.rack); return; }
+  const index = state.selected;
+  const row = w.guesses.length;
   const res = L.submit(state);
-  if (res.status === 'open') { ui = { reveal: true }; render(); return; }
-  // Solved or lost: show the result, then return to the board.
-  ui = { reveal: true, busy: true, message: res.status === 'solved' ? 'Solved!' : 'Out of guesses' };
-  render();
-  setTimeout(() => { L.deselect(state); ui = {}; render(); }, res.status === 'solved' ? 1500 : 1900);
+  if (!res) return;
+  ui = { reveal: row, busy: true };
+  renderSolveView();
+  const flipTime = w.answer.length * 90 + 450;
+  setTimeout(() => {
+    ui = {};
+    if (res.status === 'solved') {
+      renderSolveView();
+      ui.busy = true;
+      banner(`Solved!  +${res.points} points  ·  +${res.coins} coins`, 'good');
+      setTimeout(() => backToBoard(index), 1500);
+    } else if (res.status === 'lost') {
+      ui.busy = true;
+      renderSolveView();
+      banner('Out of guesses. Word lost.', 'bad');
+      setTimeout(() => backToBoard(index), 1600);
+    } else {
+      renderSolveView();
+      if (res.needsDecision) offerDecision();
+    }
+  }, flipTime);
 }
 
-function shake() {
-  dom.rack.classList.remove('shake');
-  void dom.rack.offsetWidth;
-  dom.rack.classList.add('shake');
+// ---------- bonus guesses ----------
+function onBonusTap(tier) {
+  if (ui.busy || dialog.isOpen) return;
+  const w = word();
+  if (!w || !L.isPlayable(w) || tier < w.bonus) return;
+  const cost = L.nextBonusCost(w);
+  if (tier > w.bonus) {
+    dialog.open({
+      title: 'Not yet',
+      body: `Buy the ${cost}-coin guess first. The 30-coin guess unlocks after it.`,
+      actions: [{ label: 'OK', kind: 'green' }],
+    });
+    return;
+  }
+  if (state.coins < cost) { notEnough(cost); return; }
+  dialog.open({
+    title: `Buy guess ${L.allowedGuesses(w) + 1}?`,
+    body: `Spend ${cost} coins for one more guess at this word. You have ${s(state.coins, 'coin', 'coins')}.`,
+    actions: [
+      { label: 'Cancel', kind: 'gold' },
+      { label: `Spend ${cost}`, kind: 'green', onClick: () => buy(tier) },
+    ],
+  });
 }
 
+function buy(tier) {
+  const r = L.buyBonus(state, tier);
+  if (!r.ok) { if (r.reason === 'funds') notEnough(r.cost); return; }
+  renderSolveView();
+  pop(document.querySelector('.solve-score .half:last-child'));
+}
+
+function notEnough(cost) {
+  dialog.open({
+    title: 'Not enough coins',
+    body: `This guess costs ${cost} coins and you have ${s(state.coins, 'coin', 'coins')}. Solve other words to earn more.`,
+    actions: [{ label: 'OK', kind: 'green' }],
+  });
+}
+
+/** Out of tries with a bonus row still available: buy it or give up. */
+function offerDecision() {
+  const w = word();
+  if (!w || !L.needsDecision(w)) return;
+  const cost = L.nextBonusCost(w);
+  const tier = w.bonus;
+  const giveUp = { label: 'Give up', kind: 'gold', onClick: () => {
+    L.giveUp(state);
+    const index = state.selected;
+    ui = { busy: true };
+    renderSolveView();
+    banner('Word lost', 'bad');
+    setTimeout(() => backToBoard(index), 1300);
+  } };
+  if (state.coins >= cost) {
+    dialog.open({
+      title: 'Out of guesses',
+      body: `Spend ${cost} coins for guess ${L.allowedGuesses(w) + 1}, or give up this word? You have ${s(state.coins, 'coin', 'coins')}.`,
+      actions: [giveUp, { label: `Spend ${cost}`, kind: 'green', onClick: () => buy(tier) }],
+      later: () => {},
+    });
+  } else {
+    dialog.open({
+      title: 'Out of guesses',
+      body: `Another guess costs ${cost} coins and you have ${s(state.coins, 'coin', 'coins')}. Give up this word, or go back and solve other words to earn coins.`,
+      actions: [giveUp, { label: 'Back to board', kind: 'green', onClick: () => backToBoard() }],
+      later: () => {},
+    });
+  }
+}
+
+// ---------- little effects ----------
+function nudge(el) {
+  el.classList.remove('shake');
+  void el.offsetWidth;
+  el.classList.add('shake');
+}
+function pop(el) {
+  if (!el) return;
+  el.classList.remove('pop');
+  void el.offsetWidth;
+  el.classList.add('pop');
+}
+let bannerTimer;
+function banner(text, tone) {
+  dom.banner.textContent = text;
+  dom.banner.className = `banner show ${tone}`;
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => (dom.banner.className = 'banner'), 1400);
+}
+
+// ---------- wiring ----------
 buildKeyboard(dom.keyboard, onKey);
-$('btn-clear').addEventListener('click', () => { if (!ui.busy && L.clearInput(state)) render(); });
-$('btn-back').addEventListener('click', () => { if (!ui.busy && L.backspace(state)) render(); });
+dom.clear.addEventListener('click', onClear);
+dom.back.addEventListener('click', onBackspace);
 dom.submit.addEventListener('click', onSubmit);
+$('btn-back-board').addEventListener('click', () => { if (!ui.busy) backToBoard(); });
 
-// Hardware keyboard (handy when testing on a computer).
 addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || view !== 'solve') return;
   if (/^[a-z]$/i.test(e.key)) onKey(e.key.toUpperCase());
-  else if (e.key === 'Backspace') { if (!ui.busy && L.backspace(state)) render(); }
-  else if (e.key === 'Enter') onSubmit();
-  else if (e.key === 'Escape' && !ui.busy) { L.deselect(state); render(); }
+  else if (e.key === 'Backspace') onBackspace();
+  else if (e.key === 'Enter' && !dialog.isOpen) onSubmit();
+  else if (e.key === 'Escape') { if (dialog.isOpen) dialog.close(); else if (!ui.busy) backToBoard(); }
 });
 
-fitStage($('viewport'), dom.stage);
-render();
+fitStage($('main-stage'), { w: 844, h: 1070 });
+fitStage($('solve-stage'), { w: 1024, h: 1536 });
+renderMain();
+show('main');

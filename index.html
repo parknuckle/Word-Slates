@@ -6,39 +6,57 @@
   <meta name="theme-color" content="#1a0c08">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Wordslates</title>
-  <meta name="claude:search" content="Wordslates is a portrait mobile word puzzle game. Tap a row of blank wooden tiles on a carnival marquee board, then guess the hidden word with a wooden A to Z keyboard, getting Wordle-style green, gold and dark feedback. Styled like a handcrafted wooden puzzle chest with gold trim, marquee bulbs and red velvet.">
+  <meta name="claude:search" content="Wordslates is a portrait mobile word puzzle game. Pick a hidden word from a carnival marquee board, then solve it on its own screen with Wordle-style wooden tiles: four guesses, plus two extra guesses you can buy with coins. Styled like a handcrafted wooden puzzle chest with gold trim, marquee bulbs and red velvet.">
   <link rel="preload" href="assets/fonts/bitter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-  <div id="viewport">
-    <div id="stage" class="stage">
-      <!-- Header, marquee board frame and chest are artwork; everything on top is live. -->
+  <!-- ===== Main Board: every word in the level, overall progress ===== -->
+  <div id="main-view" class="view active">
+    <div id="main-stage" class="stage main-stage">
       <img class="stage-top" src="assets/img/stage-top.webp" alt="" draggable="false">
       <button class="hit menu" aria-label="Menu"></button>
       <button class="hit settings" aria-label="Settings"></button>
       <div id="board" class="board" role="list" aria-label="Hidden words"></div>
-      <div id="history" class="history" aria-label="Your guesses for this word"></div>
+      <div class="main-bottom">
+        <p id="main-prompt" class="main-prompt"></p>
+        <div class="score-bar main-score">
+          <span class="half">Score: <b id="main-score">0</b></span>
+          <span class="half"><img src="assets/img/coins-icon.png" alt="">Coins: <b id="main-coins">0</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
 
-      <section id="workbench" class="workbench">
-        <div class="label-bar">
-          <span id="label-left"></span>
-          <span id="label-right"></span>
+  <!-- ===== Solve Mode: one word, its six guess rows, entry and controls ===== -->
+  <div id="solve-view" class="view" aria-hidden="true">
+    <div id="solve-stage" class="stage solve-stage">
+      <img class="solve-bg" src="assets/img/solve-bg.webp" alt="" draggable="false">
+      <button id="btn-back-board" class="hit back" aria-label="Back to the board">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M24 9 L13 20 L24 31" fill="none" stroke="#f7c552" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="hit solve-settings" aria-label="Settings"></button>
+      <div id="guess-rows" class="guess-rows" aria-label="Your guesses"></div>
+      <div id="rack-tiles" class="solve-rack" aria-label="Your next guess"></div>
+      <div id="keyboard" class="keyboard" aria-label="Letters"></div>
+      <button id="btn-clear" class="sbtn gold clear"><span class="x">✕</span>Clear</button>
+      <button id="btn-submit" class="sbtn green submit">Submit</button>
+      <button id="btn-back" class="sbtn gold bksp">
+        <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M12 4 L4 11 L12 18 M4 11 H20 a6 6 0 0 1 6 6 v2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Backspace
+      </button>
+      <div class="score-bar solve-score">
+        <span class="half">Score: <b id="solve-score">0</b></span>
+        <span class="half"><img src="assets/img/coins-icon.png" alt="">Coins: <b id="solve-coins">0</b></span>
+      </div>
+      <div id="banner" class="banner" role="status" aria-live="polite"></div>
+      <div id="dialog" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <div class="panel">
+          <h2 id="dialog-title"></h2>
+          <p id="dialog-body"></p>
+          <div id="dialog-actions" class="actions"></div>
+          <button id="dialog-later" class="later" hidden>Decide later</button>
         </div>
-        <div class="rack"><div id="rack-tiles" class="rack-tiles"></div></div>
-        <div id="keyboard" class="keyboard" aria-label="Letters"></div>
-        <div class="controls">
-          <button id="btn-clear" class="btn gold clear"><span class="icon">✕</span>Clear</button>
-          <button id="btn-submit" class="btn green submit">Submit</button>
-          <button id="btn-back" class="btn gold back">
-            <svg class="icon" viewBox="0 0 30 22" aria-hidden="true"><path d="M9 2h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9L1 11z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 7l8 8M21 7l-8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Backspace
-          </button>
-        </div>
-        <div class="counters">
-          <div class="pill score"><span class="k">Score</span><span id="score" class="v">0</span></div>
-          <div class="pill coins"><img src="assets/img/coins-icon.png" alt=""><span class="k">Coins</span><span id="coins" class="v">0</span></div>
-        </div>
-      </section>
+      </div>
     </div>
   </div>
   <script type="module" src="src/main.js"></script>
