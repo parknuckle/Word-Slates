@@ -73,6 +73,56 @@
       </div>
     </div>
   </div>
+
+  <!-- ===== Mystery Bonus: name the theme. Separate screen after all words are attempted ===== -->
+  <div id="mystery-view" class="view" aria-hidden="true">
+    <div id="mystery-stage" class="stage mystery-stage">
+      <img class="m-top" src="assets/img/mystery-top.webp" alt="" draggable="false">
+      <div class="m-band"></div>
+      <img class="m-bottom" src="assets/img/mystery-bottom.webp" alt="" draggable="false">
+      <button class="hit m-menu" aria-label="Menu"></button>
+      <button class="hit m-settings" aria-label="Settings"></button>
+
+      <!-- Reusable chest-opening component (src/ui/chest.js) -->
+      <div id="chest" class="chest" aria-hidden="true">
+        <div class="chest-rays"></div>
+        <div class="chest-light"></div>
+        <img class="chest-lid" src="assets/img/chest-lid.png" alt="" draggable="false">
+        <div class="chest-sparks"></div>
+      </div>
+
+      <h2 class="sr-only">Mystery Bonus: what connects the words?</h2>
+      <div id="m-entry" class="m-entry" aria-label="Your answer" aria-live="polite"></div>
+      <div id="m-banner" class="banner m-banner" role="status" aria-live="polite"></div>
+      <div id="m-keyboard" class="keyboard m-keyboard" aria-label="Letters"></div>
+      <button id="m-clear" class="sbtn gold m-clear"><span class="x">✕</span>Clear</button>
+      <button id="m-submit" class="m-submit">Submit</button>
+      <button id="m-back" class="sbtn gold m-bksp">
+        <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M12 4 L4 11 L12 18 M4 11 H20 a6 6 0 0 1 6 6 v2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Backspace
+      </button>
+      <p id="m-reward" class="m-reward"></p>
+
+      <!-- After a correct answer: the theme and the level's words -->
+      <div id="m-reveal" class="m-card reveal" hidden>
+        <p class="kicker">The theme was</p>
+        <div id="m-theme" class="theme-tiles"></div>
+        <p id="m-gain" class="gain"></p>
+        <div id="m-words" class="word-list"></div>
+        <button id="m-continue" class="sbtn green">Continue</button>
+      </div>
+
+      <!-- Level completion (placeholder until the progression flow is designed) -->
+      <div id="m-complete" class="m-card complete" hidden>
+        <h2>Level complete!</h2>
+        <p id="m-summary"></p>
+        <div class="totals">
+          <span>Score: <b id="m-score">0</b></span>
+          <span><img src="assets/img/coins-icon.png" alt="">Coins: <b id="m-coins">0</b></span>
+        </div>
+        <button id="m-again" class="sbtn green">Play again</button>
+      </div>
+    </div>
+  </div>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

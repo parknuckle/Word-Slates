@@ -15,10 +15,17 @@ export const REWARDS = {
   wordCoins: 10,
   pointsPerGuessLeft: 25,
   coinsPerGuessLeft: 2,
-  mysteryPoints: 500,
+  mysteryPoints: 500, // Mystery Bonus (placeholder, shown on the reward panel)
   mysteryCoins: 50,
   allWordsBonusPoints: 250,
   allWordsBonusCoins: 25,
 };
 
 export const STARTING_COINS = 0;
+
+// Mystery Bonus round. Placeholders to tune; the reward is REWARDS.mystery*.
+export const MYSTERY = {
+  tries: 3, // wrong answers allowed before the round ends without the bonus
+  minLength: 3, // shorter entries are refused without using a try
+  maxLength: 14, // longest entry the board accepts
+};

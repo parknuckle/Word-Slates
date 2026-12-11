@@ -5,6 +5,9 @@ import { fitStage } from './ui/fit.js';
 import { renderBoard } from './ui/board.js';
 import { buildKeyboard, renderSolve } from './ui/solve.js';
 import { createDialog } from './ui/dialog.js';
+import * as MY from './game/mystery.js';
+import { createChest } from './ui/chest.js';
+import { renderEntry, renderControls, renderReward, fillReveal, fillComplete } from './ui/mystery.js';
 
 const $ = (id) => document.getElementById(id);
 const dom = {
@@ -14,10 +17,21 @@ const dom = {
   submit: $('btn-submit'), clear: $('btn-clear'), back: $('btn-back'),
   banner: $('banner'),
   counters: [[$('main-score'), $('main-coins')], [$('solve-score'), $('solve-coins')]],
+  mysteryView: $('mystery-view'),
 };
+const mdom = {
+  entry: $('m-entry'), banner: $('m-banner'), keyboard: $('m-keyboard'),
+  clear: $('m-clear'), submit: $('m-submit'), back: $('m-back'), reward: $('m-reward'),
+  reveal: $('m-reveal'), theme: $('m-theme'), gain: $('m-gain'), words: $('m-words'),
+  complete: $('m-complete'), summary: $('m-summary'), score: $('m-score'), coins: $('m-coins'),
+};
+const chest = createChest($('chest'));
 const dialog = createDialog($('dialog'));
 
+let level; // the level's content (data/levels.json)
 let state; // set once level data and the dictionary have loaded
+let mystery; // Mystery Bonus round state
+let mBusy = false;
 let dict = { has: () => true };
 let ui = {}; // transient Solve Mode flags: { reveal, busy }
 let view = 'main';
@@ -35,9 +49,9 @@ function renderCounters() {
 
 function renderMain(opts) {
   renderBoard(dom.board, state, openWord, opts);
-  dom.prompt.textContent = L.allAttempted(state)
-    ? 'All words attempted! The mystery round comes next.'
-    : 'Tap a word to solve it';
+  const ready = L.allAttempted(state);
+  dom.prompt.textContent = ready ? 'All words attempted! Tap here for the Mystery Bonus.' : 'Tap a word to solve it';
+  dom.prompt.classList.toggle('ready', ready);
   renderCounters();
 }
 
@@ -48,10 +62,10 @@ function renderSolveView() {
 
 function show(next) {
   view = next;
-  dom.mainView.classList.toggle('active', next === 'main');
-  dom.solveView.classList.toggle('active', next === 'solve');
-  dom.mainView.setAttribute('aria-hidden', String(next !== 'main'));
-  dom.solveView.setAttribute('aria-hidden', String(next !== 'solve'));
+  for (const [name, el] of [['main', dom.mainView], ['solve', dom.solveView], ['mystery', dom.mysteryView]]) {
+    el.classList.toggle('active', next === name);
+    el.setAttribute('aria-hidden', String(next !== name));
+  }
 }
 
 // ---------- navigation ----------
@@ -68,6 +82,78 @@ function backToBoard(flash) {
   L.deselect(state);
   ui = {};
   renderMain({ flash });
+  show('main');
+  // Last word done: move on to the Mystery Bonus after the board has shown it.
+  if (flash != null && L.allAttempted(state)) setTimeout(openMystery, 1500);
+}
+
+// ---------- Mystery Bonus ----------
+function renderMystery() {
+  renderEntry(mdom.entry, mystery);
+  renderControls(mdom, mystery, mBusy);
+}
+
+function openMystery() {
+  if (!L.allAttempted(state) || view === 'mystery') return;
+  if (mystery.status !== 'open') { showComplete(); }
+  renderMystery();
+  show('mystery');
+}
+
+function mKey(ch) { if (!mBusy && MY.typeLetter(mystery, ch)) renderMystery(); }
+function mBackspace() { if (!mBusy && MY.backspace(mystery)) renderMystery(); }
+function mClear() { if (!mBusy && MY.clear(mystery)) renderMystery(); }
+
+function mBanner(text, tone, ms = 1700) {
+  mdom.banner.textContent = text;
+  mdom.banner.className = `banner m-banner show ${tone}`;
+  clearTimeout(mBanner.t);
+  mBanner.t = setTimeout(() => (mdom.banner.className = 'banner m-banner'), ms);
+}
+
+function mSubmit() {
+  if (mBusy) return;
+  const r = MY.submit(mystery, state);
+  if (!r) return;
+  if (r.status === 'empty') { nudge(mdom.entry); mBanner('Type the theme first', 'bad'); return; }
+  if (r.status === 'short') { nudge(mdom.entry); mBanner('Keep going: that is too short', 'bad'); return; }
+  if (r.status === 'wrong') {
+    nudge(mdom.entry);
+    mBanner(`Not quite! ${s(r.triesLeft, 'try', 'tries')} left`, 'bad');
+    renderMystery();
+    return;
+  }
+  mBusy = true;
+  renderMystery();
+  renderCounters();
+  if (r.status === 'missed') {
+    mBanner('The theme stays a mystery this time', 'bad', 2200);
+    setTimeout(showComplete, 2300);
+    return;
+  }
+  // Correct: open the chest, then reveal the theme and the words.
+  mBanner('Correct!', 'good', 1200);
+  chest.open().then(() => {
+    fillReveal(mdom, state, level.mystery, r);
+    mdom.reveal.hidden = false;
+  });
+}
+
+function showComplete() {
+  mdom.reveal.hidden = true;
+  fillComplete(mdom, state, mystery);
+  mdom.complete.hidden = false;
+}
+
+function newGame() {
+  state = L.createLevelState(level);
+  mystery = MY.createMystery(level);
+  mBusy = false;
+  chest.reset();
+  mdom.reveal.hidden = true;
+  mdom.complete.hidden = true;
+  renderMystery();
+  renderMain();
   show('main');
 }
 
@@ -215,9 +301,25 @@ dom.clear.addEventListener('click', onClear);
 dom.back.addEventListener('click', onBackspace);
 dom.submit.addEventListener('click', onSubmit);
 $('btn-back-board').addEventListener('click', () => { if (!ui.busy) backToBoard(); });
+dom.prompt.addEventListener('click', () => { if (state && L.allAttempted(state)) openMystery(); });
+
+buildKeyboard(mdom.keyboard, mKey);
+mdom.clear.addEventListener('click', mClear);
+mdom.back.addEventListener('click', mBackspace);
+mdom.submit.addEventListener('click', mSubmit);
+$('m-continue').addEventListener('click', showComplete);
+$('m-again').addEventListener('click', newGame);
+renderReward(mdom.reward);
 
 addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey || view !== 'solve') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (view === 'mystery') {
+    if (/^[a-z]$/i.test(e.key)) mKey(e.key);
+    else if (e.key === 'Backspace') mBackspace();
+    else if (e.key === 'Enter') mSubmit();
+    return;
+  }
+  if (view !== 'solve') return;
   if (/^[a-z]$/i.test(e.key)) onKey(e.key.toUpperCase());
   else if (e.key === 'Backspace') onBackspace();
   else if (e.key === 'Enter' && !dialog.isOpen) onSubmit();
@@ -248,10 +350,11 @@ fitStage($('main-stage'), {
 });
 
 fitStage($('solve-stage'), { w: 1024, h: 1536 });
+fitStage($('mystery-stage'), { w: 1086, h: 1778 });
 
 async function start() {
   const data = await fetch('data/levels.json').then((r) => r.json());
-  const level = normaliseLevel(data.levels[0]);
+  level = normaliseLevel(data.levels[0]);
   const answers = level.words.map((w) => w.answer);
   try {
     dict = await loadDictionary('data/dictionary/', answers);
@@ -260,8 +363,6 @@ async function start() {
   }
   const problems = checkLevel(level, dict.has);
   if (problems.length) console.warn('Level data problems:\n' + problems.join('\n'));
-  state = L.createLevelState(level);
-  renderMain();
-  show('main');
+  newGame();
 }
 start();

@@ -37,6 +37,7 @@ docs/                 checkpoint notes
 - Solving pays the word's points (from `data/levels.json`) plus a bonus per unused guess, and coins (`REWARDS` in `src/data/config.js`, placeholders). Spending coins never reduces points.
 - Answers are 5-7 letters (6 worth more than 5, 7 the most), ordered from most indirect to most direct clue. `npm test` checks every level against these rules.
 - Guesses must be real words from the dictionary. A non-word is refused without using a guess.
+- Mystery Bonus: any length, letters only, alternates via `mysteryAccept` in the level data. `MYSTERY` in `src/data/config.js` sets tries (3) and min/max length; the bonus is `REWARDS.mystery*`. A wrong final answer ends the round without the bonus or revealing the theme.
 
 ## Status
 
@@ -48,5 +49,6 @@ docs/                 checkpoint notes
 - [x] Main Board header (Dec 11): logo, ribbon, curtains and bulb rail as separate pieces with more room; board grows on taller phones; safe areas
 - [x] Solve Mode (Dec 11): separate screen per word, 4 included guesses + bonus rows for 10 and 30 coins,
       buy-or-give-up offer when out of tries, back arrow to the board, placeholder rewards paid on solve
-- [ ] Checkpoint 5: Mystery screen, points and coins, win animation
+- [x] Mystery Bonus (Dec 11): separate screen after all words; free-length answer shown as tiles (no length hint); 3 tries; chest-opening animation (`src/ui/chest.js`, reusable) and theme reveal; placeholder level-complete card
+- [ ] Themed miniature-world reveal artwork, final rewards and retry policy, level progression
 - [ ] Checkpoint 6: device testing
