@@ -2,18 +2,21 @@
 import { tile } from './tiles.js';
 
 const AREA_W = 660; // usable width inside the marquee frame (stage px)
-const AREA_H = 405; // usable height
 const BASE = { w: 57, h: 47, gap: 4.5, pitch: 57.5 }; // tile size in the artwork
 
 export function renderBoard(el, state, onSelect, { flash } = {}) {
+  const AREA_H = el.offsetHeight - 6; // grows when the board is made taller
   const longest = Math.max(...state.words.map((w) => w.answer.length));
   const rows = state.words.length;
   // Tiles grow a little for short levels and shrink for big ones.
-  const k = Math.min(1.3, AREA_W / (longest * (BASE.w + BASE.gap) + 2 * BASE.h), AREA_H / (rows * BASE.pitch));
+  const k = Math.min(1.45, AREA_W / (longest * (BASE.w + BASE.gap) + 2 * BASE.h), AREA_H / (rows * BASE.pitch));
   el.style.setProperty('--tw', `${BASE.w * k}px`);
   el.style.setProperty('--th', `${BASE.h * k}px`);
   el.style.setProperty('--gap', `${BASE.gap * k}px`);
-  el.style.gap = `${(BASE.pitch - BASE.h) * k}px`;
+  // Spread rows over a taller board, up to a comfortable gap.
+  const minGap = (BASE.pitch - BASE.h) * k;
+  const fill = (AREA_H - rows * BASE.h * k) / (rows + 1);
+  el.style.gap = `${Math.max(minGap, Math.min(fill, BASE.h * k * 0.5))}px`;
 
   el.replaceChildren(
     ...state.words.map((w, i) => {

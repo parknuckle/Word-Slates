@@ -65,14 +65,29 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
 @keyframes pop { 30% { transform: scale(1.15); color: #ffe08a; } }
 
 /* =================== MAIN BOARD =================== */
-.main-stage { width: 844px; }
-.stage-top { position: absolute; left: 0; top: 0; width: 844px; height: 798px; pointer-events: none;
-  -webkit-mask-image: linear-gradient(transparent, #000 48px); mask-image: linear-gradient(transparent, #000 48px); }
-.main-stage .hit.menu { left: 35px; }
-.main-stage .hit.settings { left: 720px; }
+/* The stage is 844 wide and as tall as the phone allows (min 1100): the
+   header and board keep their size, spare height opens the gap under the
+   header (up to a point) and then the instruction panel. */
+.main-stage { width: 844px; display: flex; flex-direction: column; }
 
+.theater { position: relative; flex: none; height: 232px; }
+.theater .rail { position: absolute; left: -28px; top: 0; width: 900px; height: 40px; z-index: 2; pointer-events: none; }
+.theater .curtain { position: absolute; top: 20px; width: 250px; height: 146px; pointer-events: none; }
+.theater .curtain.left { left: -26px; }  /* drape runs off-screen; button moves clear of the logo */
+.theater .curtain.right { right: -26px; }
+.theater .logo { position: absolute; left: 149px; top: 47px; width: 546px; height: 82px; margin: 0; }
+.theater .logo img { display: block; width: 546px; height: 82px; }
+.theater .ribbon { position: absolute; left: 125px; top: 145px; width: 594px; height: 68px; pointer-events: none; }
+.theater .hit { top: 44px; width: 88px; height: 88px; }
+.theater .hit.menu { left: 26px; }
+.theater .hit.settings { left: 735px; }
+.stage-gap { flex: 1 1 0; min-height: 4px; max-height: 44px; }
+.board-block { position: relative; flex: none; display: flex; flex-direction: column; --bands: 0; }
+.bb-top    { height: 273px; background: url('../assets/img/main-board.webp') 0 0 / 844px 639px no-repeat; }
+.bb-band   { height: calc(var(--bands) * 58px); background: url('../assets/img/board-band.webp') 0 0 / 844px 58px repeat-y; }
+.bb-bottom { height: 366px; background: url('../assets/img/main-board.webp') 0 -273px / 844px 639px no-repeat; }
 .board {
-  position: absolute; left: 60px; width: 724px; top: 186px; height: 411px;
+  position: absolute; left: 60px; width: 724px; top: 27px; height: calc(411px + var(--bands) * 58px);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .row { position: relative; display: flex; gap: var(--gap); padding: 0 6px; border-radius: 10px; }
@@ -101,7 +116,7 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
 .row.lost .tile { filter: brightness(1.15); }
 
 .main-bottom {
-  position: absolute; left: 0; right: 0; top: 790px; bottom: 0; isolation: isolate;
+  position: relative; flex: 3 0 210px; margin-top: 6px; isolation: isolate;
   display: flex; flex-direction: column; align-items: center;
 }
 .main-bottom::before { /* dark wood panel with copper rim */
@@ -114,7 +129,7 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
   box-shadow: inset 0 0 0 3px #b4702c, inset 0 0 0 6px #4a2410, inset 0 6px 18px rgba(0,0,0,.6);
 }
 .main-prompt {
-  flex: 1; display: flex; align-items: center; margin: 0; padding: 30px 40px; text-align: center;
+  flex: 1; display: flex; align-items: center; margin: 0; padding: 24px 40px; text-align: center;
   color: var(--cream-text); font-size: 34px; font-style: italic; font-weight: 700; text-shadow: 0 2px 3px #000;
 }
 .main-score { position: relative; width: 800px; height: 98px; margin-bottom: 22px; font-size: 32px; }

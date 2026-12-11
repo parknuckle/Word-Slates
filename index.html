@@ -14,10 +14,23 @@
   <!-- ===== Main Board: every word in the level, overall progress ===== -->
   <div id="main-view" class="view active">
     <div id="main-stage" class="stage main-stage">
-      <img class="stage-top" src="assets/img/stage-top.webp" alt="" draggable="false">
-      <button class="hit menu" aria-label="Menu"></button>
-      <button class="hit settings" aria-label="Settings"></button>
-      <div id="board" class="board" role="list" aria-label="Hidden words"></div>
+      <!-- Theatre header: existing artwork pieces, spaced out (tools/extract_header_assets.py) -->
+      <header class="theater">
+        <img class="curtain left" src="assets/img/curtain-left.png" alt="" draggable="false">
+        <img class="curtain right" src="assets/img/curtain-right.png" alt="" draggable="false">
+        <img class="rail" src="assets/img/header-rail.png" alt="" draggable="false">
+        <h1 class="logo"><img src="assets/img/header-logo.png" alt="Wordslates" draggable="false"></h1>
+        <img class="ribbon" src="assets/img/header-ribbon.png" alt="Solve the Words · Unlock the Theme" draggable="false">
+        <button class="hit menu" aria-label="Menu"></button>
+        <button class="hit settings" aria-label="Settings"></button>
+      </header>
+      <div class="stage-gap" aria-hidden="true"></div>
+      <!-- Marquee board + chest. On taller phones a repeatable slice of the
+           board's own frame and planks is added in the middle (--bands). -->
+      <div class="board-block">
+        <div class="bb-top"></div><div class="bb-band"></div><div class="bb-bottom"></div>
+        <div id="board" class="board" role="list" aria-label="Hidden words"></div>
+      </div>
       <div class="main-bottom">
         <p id="main-prompt" class="main-prompt"></p>
         <div class="score-bar main-score">

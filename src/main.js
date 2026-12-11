@@ -224,7 +224,22 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') { if (dialog.isOpen) dialog.close(); else if (!ui.busy) backToBoard(); }
 });
 
-fitStage($('main-stage'), { w: 844, h: 1070 });
+// Main Board height budget (stage px). Fixed parts total ~1100; on taller
+// phones the board gains repeat slices (58 px each, up to 4) after a little
+// extra space under the header, and the rest goes to the instruction panel.
+const MAIN_MIN_H = 1100, BAND = 58;
+let mainBands = -1;
+fitStage($('main-stage'), {
+  w: 844, h: MAIN_MIN_H, flexible: true,
+  onFit(stageH) {
+    const spare = stageH - MAIN_MIN_H;
+    const bands = Math.max(0, Math.min(4, Math.floor(((spare - 40) * 0.6) / BAND)));
+    if (bands === mainBands) return;
+    mainBands = bands;
+    document.querySelector('.board-block').style.setProperty('--bands', bands);
+    if (state) renderMain();
+  },
+});
 fitStage($('solve-stage'), { w: 1024, h: 1536 });
 
 async function start() {

@@ -17,7 +17,7 @@ Tests: `npm test` (Node 18+).
 
 ```
 art/reference/        approved mockups (visual source of truth)
-assets/img/           artwork cut from the mockups (tools/extract_assets.py, tools/extract_solve_assets.py)
+assets/img/           artwork cut from the mockups (tools/extract_assets.py, extract_solve_assets.py, extract_header_assets.py)
 assets/fonts/         Bitter, Libre Baskerville (OFL)
 tools/build_dictionary.py  regenerates data/dictionary/words.txt from SCOWL
 data/levels.json      level content: answers in play order, mystery, letters, points, difficulty, association
@@ -45,6 +45,7 @@ docs/                 checkpoint notes
 - [x] Checkpoint 3: rack, keyboard, Clear / Backspace / Submit, word switching with per-word state
 - [x] Checkpoint 4: 5 guesses per word, feedback with duplicate-letter handling, solved / lost words
 - [x] Solved words show green tiles on the Main Board
+- [x] Main Board header (Dec 11): logo, ribbon, curtains and bulb rail as separate pieces with more room; board grows on taller phones; safe areas
 - [x] Solve Mode (Dec 11): separate screen per word, 4 included guesses + bonus rows for 10 and 30 coins,
       buy-or-give-up offer when out of tries, back arrow to the board, placeholder rewards paid on solve
 - [ ] Checkpoint 5: Mystery screen, points and coins, win animation

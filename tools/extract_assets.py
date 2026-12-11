@@ -57,16 +57,9 @@ def main():
     bg = plank_fill(bg, 250, 832, 186, 597, (212, 248), (834, 866))
     bg[186:597, 250:832] = cv2.GaussianBlur(bg[186:597, 250:832], (31, 1), 0)
     stage = bg[0:798, 122:966].copy()
-    # The mockup's phone bezel cuts the top corners; fade the top band to the
-    # curtain's dark tone (it sits under the phone status bar anyway).
-    h, w = stage.shape[:2]
-    dark = np.array([10, 12, 30], np.float32)  # BGR, near-black maroon
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    for cx in (0, w - 1):
-        d = np.sqrt((xx - cx) ** 2 + yy ** 2)
-        a = np.clip((70 - d) / 30, 0, 1)[..., None]
-        stage = (stage * (1 - a) + dark * a).astype(np.uint8)
-    save('stage-top.webp', stage, 92)
+    # Main Board body (marquee board + chest); the header is cut separately
+    # by tools/extract_header_assets.py.
+    save('main-board.webp', stage[159:798].copy(), 92)
 
     # ---- 2. Coin icon (the old workbench pieces were retired with Solve Mode) ----
     save('coins-icon.png', box(im, 716, 1345, 760, 1383))
