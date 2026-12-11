@@ -2,13 +2,19 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { scoreGuess, letterStates } from '../src/game/rules.js';
 import * as L from '../src/game/level.js';
-import { LEVELS, REWARDS } from '../src/data/levels.js';
+import { REWARDS } from '../src/data/config.js';
+
+// A fixed test level so these rule tests don't depend on real level content.
+const TEST_LEVEL = {
+  id: 'test',
+  words: ['TENT', 'CLOWN', 'ELEPHANT', 'ACROBAT', 'LION', 'POPCORN', 'RINGMASTER'].map((answer) => ({ answer, points: 100 })),
+};
 
 const C = 'correct', P = 'present', A = 'absent';
 const type = (st, s) => s.split('').forEach((c) => L.typeLetter(st, c));
 const guess = (st, s) => { type(st, s); return L.submit(st); };
-const fresh = (coins = 0) => L.createLevelState(LEVELS[0], { coins });
-// word indexes in the circus level
+const fresh = (coins = 0) => L.createLevelState(TEST_LEVEL, { coins });
+// word indexes in the test level
 const TENT = 0, CLOWN = 1, LION = 4, POPCORN = 5;
 
 // ---------- feedback (unchanged rules) ----------
@@ -64,7 +70,7 @@ test('correct guess solves at once and pays points and coins', () => {
   guess(st, 'LOIN');
   const r = guess(st, 'LION');
   assert.equal(r.status, 'solved');
-  assert.equal(r.points, REWARDS.wordPoints + 2 * REWARDS.pointsPerGuessLeft);
+  assert.equal(r.points, 100 + 2 * REWARDS.pointsPerGuessLeft);
   assert.equal(st.coins, REWARDS.wordCoins + 2 * REWARDS.coinsPerGuessLeft);
   assert.equal(L.selectWord(st, LION), false);
 });
@@ -131,8 +137,8 @@ test('spending coins does not reduce the points a word pays', () => {
   for (let i = 0; i < 4; i++) guess(st, 'ABCD');
   L.buyBonus(st, 0);
   const r = guess(st, 'LION');
-  assert.equal(r.points, REWARDS.wordPoints);
-  assert.equal(st.score, REWARDS.wordPoints);
+  assert.equal(r.points, 100);
+  assert.equal(st.score, 100);
 });
 
 test('leaving and reopening keeps guesses, input and bonus state per word', () => {

@@ -2,7 +2,7 @@
 // the entry rack and the A–Z keyboard.
 import { tile } from './tiles.js';
 import { letterStates } from '../game/rules.js';
-import { BASE_GUESSES, BONUS_COSTS } from '../data/levels.js';
+import { BASE_GUESSES, BONUS_COSTS } from '../data/config.js';
 import { allowedGuesses, guessesLeft } from '../game/level.js';
 
 const KEY_ROWS = ['ABCDEFGHI', 'JKLMNOPQR', 'STUVWXYZ'];

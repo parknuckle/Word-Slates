@@ -1,6 +1,6 @@
 // Level state: one independent record per word, plus the level's score and
 // coins. No DOM here.
-import { BASE_GUESSES, BONUS_COSTS, REWARDS, STARTING_COINS } from '../data/levels.js';
+import { BASE_GUESSES, BONUS_COSTS, REWARDS, STARTING_COINS, POINTS_BY_LENGTH } from '../data/config.js';
 import { scoreGuess } from './rules.js';
 
 export function createLevelState(level, { coins = STARTING_COINS, score = 0 } = {}) {
@@ -9,8 +9,9 @@ export function createLevelState(level, { coins = STARTING_COINS, score = 0 } = 
     selected: null, // index of the word open in Solve Mode
     score,
     coins,
-    words: level.words.map((answer) => ({
-      answer: answer.toUpperCase(),
+    words: level.words.map((entry) => ({
+      answer: entry.answer.toUpperCase(),
+      points: entry.points ?? POINTS_BY_LENGTH[entry.answer.length], // from the level data
       status: 'open', // 'open' | 'solved' | 'lost'
       guesses: [], // [{ letters: 'ABCD', feedback: [...] }]
       input: '', // letters typed but not submitted
@@ -63,17 +64,21 @@ export function clearInput(state) {
   return true;
 }
 
-/** Submit the typed guess. Only a complete guess consumes a try. */
-export function submit(state) {
+/**
+ * Submit the typed guess. Only a complete guess that is a recognised word
+ * consumes a try; a non-word returns { status: 'invalid' } and changes nothing.
+ */
+export function submit(state, isWord = () => true) {
   const w = current(state);
   if (!w || !isPlayable(w) || guessesLeft(w) === 0 || w.input.length !== w.answer.length) return null;
+  if (w.input !== w.answer && !isWord(w.input)) return { status: 'invalid' };
   const feedback = scoreGuess(w.input, w.answer);
   w.guesses.push({ letters: w.input, feedback });
   w.input = '';
   if (feedback.every((f) => f === 'correct')) {
     w.status = 'solved';
     const unused = Math.max(0, BASE_GUESSES - w.guesses.length);
-    const points = REWARDS.wordPoints + REWARDS.pointsPerGuessLeft * unused;
+    const points = w.points + REWARDS.pointsPerGuessLeft * unused;
     const coins = REWARDS.wordCoins + REWARDS.coinsPerGuessLeft * unused;
     state.score += points;
     state.coins += coins;

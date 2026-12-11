@@ -8,8 +8,8 @@ const BASE = { w: 57, h: 47, gap: 4.5, pitch: 57.5 }; // tile size in the artwor
 export function renderBoard(el, state, onSelect, { flash } = {}) {
   const longest = Math.max(...state.words.map((w) => w.answer.length));
   const rows = state.words.length;
-  // Shrink tiles only when a level has more/longer words than the artwork shows.
-  const k = Math.min(1, AREA_W / (longest * (BASE.w + BASE.gap) + 2 * BASE.h), AREA_H / (rows * BASE.pitch));
+  // Tiles grow a little for short levels and shrink for big ones.
+  const k = Math.min(1.3, AREA_W / (longest * (BASE.w + BASE.gap) + 2 * BASE.h), AREA_H / (rows * BASE.pitch));
   el.style.setProperty('--tw', `${BASE.w * k}px`);
   el.style.setProperty('--th', `${BASE.h * k}px`);
   el.style.setProperty('--gap', `${BASE.gap * k}px`);

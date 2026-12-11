@@ -1,5 +1,6 @@
-import { LEVELS } from './data/levels.js';
 import * as L from './game/level.js';
+import { normaliseLevel, checkLevel } from './game/levelData.js';
+import { loadDictionary } from './game/dictionary.js';
 import { fitStage } from './ui/fit.js';
 import { renderBoard } from './ui/board.js';
 import { buildKeyboard, renderSolve } from './ui/solve.js';
@@ -16,7 +17,8 @@ const dom = {
 };
 const dialog = createDialog($('dialog'));
 
-const state = L.createLevelState(LEVELS[0]);
+let state; // set once level data and the dictionary have loaded
+let dict = { has: () => true };
 let ui = {}; // transient Solve Mode flags: { reveal, busy }
 let view = 'main';
 
@@ -87,8 +89,13 @@ function onSubmit() {
   if (w.input.length !== w.answer.length) { nudge(dom.rack); return; }
   const index = state.selected;
   const row = w.guesses.length;
-  const res = L.submit(state);
+  const res = L.submit(state, dict.has);
   if (!res) return;
+  if (res.status === 'invalid') {
+    nudge(dom.rack);
+    banner("That's not a recognized word. Try again!", 'bad');
+    return;
+  }
   ui = { reveal: row, busy: true };
   renderSolveView();
   const flipTime = w.answer.length * 90 + 450;
@@ -219,5 +226,20 @@ addEventListener('keydown', (e) => {
 
 fitStage($('main-stage'), { w: 844, h: 1070 });
 fitStage($('solve-stage'), { w: 1024, h: 1536 });
-renderMain();
-show('main');
+
+async function start() {
+  const data = await fetch('data/levels.json').then((r) => r.json());
+  const level = normaliseLevel(data.levels[0]);
+  const answers = level.words.map((w) => w.answer);
+  try {
+    dict = await loadDictionary('data/dictionary/', answers);
+  } catch (e) {
+    console.warn('Guess dictionary unavailable; accepting any word.', e);
+  }
+  const problems = checkLevel(level, dict.has);
+  if (problems.length) console.warn('Level data problems:\n' + problems.join('\n'));
+  state = L.createLevelState(level);
+  renderMain();
+  show('main');
+}
+start();

@@ -19,7 +19,10 @@ Tests: `npm test` (Node 18+).
 art/reference/        approved mockups (visual source of truth)
 assets/img/           artwork cut from the mockups (tools/extract_assets.py, tools/extract_solve_assets.py)
 assets/fonts/         Bitter, Libre Baskerville (OFL)
-src/data/levels.js    level words, mystery answers, reward values
+tools/build_dictionary.py  regenerates data/dictionary/words.txt from SCOWL
+data/levels.json      level content: answers in play order, mystery, letters, points, difficulty, association
+data/dictionary/      guess dictionary: words.txt (generated), allow.txt, deny.txt
+src/data/config.js    guesses, bonus prices, rewards, answer-length rules
 src/game/             rules and level state (no DOM)
 src/ui/               main board, solve mode, dialog, shared tile, stage scaling
 styles/main.css
@@ -31,7 +34,9 @@ docs/                 checkpoint notes
 
 - Each word: 4 included guesses. Rows 5 and 6 can be bought for 10 then 30 coins (once each).
 - Out of tries with a row still buyable: buy it, give up, or decide later. Lost only when given up or after 6 misses.
-- Solving pays points and coins (`REWARDS` in `src/data/levels.js`, placeholders). Spending coins never reduces points.
+- Solving pays the word's points (from `data/levels.json`) plus a bonus per unused guess, and coins (`REWARDS` in `src/data/config.js`, placeholders). Spending coins never reduces points.
+- Answers are 5-7 letters (6 worth more than 5, 7 the most), ordered from most indirect to most direct clue. `npm test` checks every level against these rules.
+- Guesses must be real words from the dictionary. A non-word is refused without using a guess.
 
 ## Status
 

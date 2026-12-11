@@ -1,0 +1,2 @@
+# Words to refuse even though the main list has them (one per line):
+# offensive words, abbreviations or anything too obscure.
