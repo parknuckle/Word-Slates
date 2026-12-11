@@ -71,10 +71,10 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
 .main-stage { width: 844px; display: flex; flex-direction: column; }
 
 .theater {
-  /* --t: space above the logo (grows on taller screens, clear of app bars)
+  /* --t: space above the logo (a little more on taller screens)
      --cap: the phone's top safe area, in stage px: the rail and curtains
      reach up through it to the very top of the screen. */
-  --t: 70px; --cap: 0px;
+  --t: 40px; --cap: 0px;
   position: relative; flex: none; height: calc(var(--t) + 215px);
 }
 .theater .rail { position: absolute; left: -28px; top: calc(-1 * var(--cap)); width: 900px; height: 40px; z-index: 2; pointer-events: none; }
