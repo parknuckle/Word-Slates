@@ -33,5 +33,6 @@ docs/                 checkpoint notes
 - [x] Checkpoint 2: idle board and selected-word screen
 - [x] Checkpoint 3: rack, keyboard, Clear / Backspace / Submit, word switching with per-word state
 - [x] Checkpoint 4: 5 guesses per word, feedback with duplicate-letter handling, solved / lost words
+- [x] Guess history slate over the chest while a word is open; solved words show green tiles
 - [ ] Checkpoint 5: Mystery screen, points and coins, win animation
 - [ ] Checkpoint 6: device testing

@@ -1,12 +1,12 @@
 import { LEVELS } from './data/levels.js';
 import * as L from './game/level.js';
 import { fitStage } from './ui/fit.js';
-import { renderBoard } from './ui/board.js';
+import { renderBoard, renderHistory } from './ui/board.js';
 import { buildKeyboard, renderWorkbench, renderCounters } from './ui/workbench.js';
 
 const $ = (id) => document.getElementById(id);
 const dom = {
-  stage: $('stage'), board: $('board'), labelBar: document.querySelector('.label-bar'),
+  stage: $('stage'), board: $('board'), history: $('history'), labelBar: document.querySelector('.label-bar'),
   labelLeft: $('label-left'), labelRight: $('label-right'), rack: $('rack-tiles'),
   keyboard: $('keyboard'), controls: document.querySelector('.controls'),
   submit: $('btn-submit'), score: $('score'), coins: $('coins'),
@@ -18,6 +18,7 @@ let score = 0, coins = 0; // scoring arrives in Checkpoint 5
 
 function render() {
   renderBoard(dom.board, state, onSelect);
+  renderHistory(dom.history, state);
   renderWorkbench(dom, state, ui);
   renderCounters(dom, score, coins);
 }
