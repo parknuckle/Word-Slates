@@ -1,5 +1,5 @@
 {
-  "_about": "Level content, kept apart from game code. Words are listed in play order: least revealing first, most direct last. letters must match the answer (5-7). points: 5 letters standard, 6 more, 7 most. difficulty: 1 (easy to guess) to 5 (hard). association: 1 (most indirect) to 5 (most direct clue to the mystery). Points and difficulty are first-pass values to tune after playtesting.",
+  "_about": "Level content, kept apart from game code. Words are listed in play order: least revealing first, most direct last. letters must match the answer (5-7). points: 5 letters standard, 6 more, 7 most. difficulty: 1 (easy to guess) to 5 (hard). association: 1 (most indirect) to 5 (most direct clue to the mystery). Points and difficulty are first-pass values to tune after playtesting. reveal.world: the miniature world shown when the mystery is solved (an SVG in assets/themes/<theme>/); reveal.title: the celebration line (default '<MYSTERY> UNLOCKED!').",
   "levels": [
     {
       "id": "circus-1",
@@ -7,12 +7,16 @@
       "mystery": "CIRCUS",
       "category": "Circus",
       "words": [
-        { "answer": "TRICK",  "letters": 5, "points": 100, "difficulty": 3, "association": 1, "note": "Most indirect; several meanings outside the theme" },
-        { "answer": "AMAZE",  "letters": 5, "points": 100, "difficulty": 3, "association": 2, "note": "Indirect; describes the experience or reaction" },
+        { "answer": "TRICK", "letters": 5, "points": 100, "difficulty": 3, "association": 1, "note": "Most indirect; several meanings outside the theme" },
+        { "answer": "AMAZE", "letters": 5, "points": 100, "difficulty": 3, "association": 2, "note": "Indirect; describes the experience or reaction" },
         { "answer": "FLYING", "letters": 6, "points": 150, "difficulty": 3, "association": 3, "note": "Suggestive (flying trapeze) but not a giveaway" },
         { "answer": "CANOPY", "letters": 6, "points": 150, "difficulty": 4, "association": 4, "note": "Subtle physical association (the big top)" },
         { "answer": "TICKET", "letters": 6, "points": 150, "difficulty": 2, "association": 5, "note": "Most recognizable, most direct clue" }
-      ]
+      ],
+      "reveal": {
+        "world": "assets/themes/circus/world.svg",
+        "title": "CIRCUS UNLOCKED!"
+      }
     }
   ]
 }

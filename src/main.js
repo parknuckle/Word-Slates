@@ -7,6 +7,7 @@ import { buildKeyboard, renderSolve } from './ui/solve.js';
 import { createDialog } from './ui/dialog.js';
 import * as MY from './game/mystery.js';
 import { createChest } from './ui/chest.js';
+import { createThemeReveal } from './ui/themeReveal.js';
 import { renderEntry, renderControls, renderReward, fillReveal, fillComplete } from './ui/mystery.js';
 
 const $ = (id) => document.getElementById(id);
@@ -22,10 +23,11 @@ const dom = {
 const mdom = {
   entry: $('m-entry'), banner: $('m-banner'), keyboard: $('m-keyboard'),
   clear: $('m-clear'), submit: $('m-submit'), back: $('m-back'), reward: $('m-reward'),
-  reveal: $('m-reveal'), theme: $('m-theme'), gain: $('m-gain'), words: $('m-words'),
+  reveal: $('m-reveal'), unlocked: $('m-unlocked'), gain: $('m-gain'), words: $('m-words'),
   complete: $('m-complete'), summary: $('m-summary'), score: $('m-score'), coins: $('m-coins'),
 };
 const chest = createChest($('chest'));
+const world = createThemeReveal($('chest'));
 const dialog = createDialog($('dialog'));
 
 let level; // the level's content (data/levels.json)
@@ -133,10 +135,13 @@ function mSubmit() {
   }
   // Correct: open the chest, then reveal the theme and the words.
   mBanner('Correct!', 'good', 1200);
-  chest.open().then(() => {
-    fillReveal(mdom, state, level.mystery, r);
-    mdom.reveal.hidden = false;
-  });
+  chest.open()
+    .then(() => world.rise())
+    .then(() => {
+      const title = level.reveal?.title || `${level.mystery} UNLOCKED!`;
+      fillReveal(mdom, state, title, r);
+      setTimeout(() => { mdom.reveal.hidden = false; }, 300);
+    });
 }
 
 function showComplete() {
@@ -150,6 +155,8 @@ function newGame() {
   mystery = MY.createMystery(level);
   mBusy = false;
   chest.reset();
+  world.reset();
+  world.load(level.reveal?.world);
   mdom.reveal.hidden = true;
   mdom.complete.hidden = true;
   renderMystery();

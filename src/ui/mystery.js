@@ -30,13 +30,9 @@ export function renderReward(el) {
   el.textContent = `Theme Bonus: ${REWARDS.mysteryPoints.toLocaleString()} Points • ${REWARDS.mysteryCoins.toLocaleString()} Coins`;
 }
 
-/** After a correct answer: the theme in green tiles and every level word. */
-export function fillReveal(dom, level, theme, gain) {
-  dom.theme.replaceChildren(...[...theme].map((ch, i) => {
-    const t = tile(ch, 'correct');
-    t.style.setProperty('--i', i);
-    return t;
-  }));
+/** After a correct answer: the celebration line and every level word. */
+export function fillReveal(dom, level, title, gain) {
+  dom.unlocked.textContent = title;
   dom.gain.textContent = `+${gain.points.toLocaleString()} points  ·  +${gain.coins.toLocaleString()} coins`;
   dom.words.replaceChildren(...level.words.map((w) => {
     const row = document.createElement('div');

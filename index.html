@@ -84,11 +84,17 @@
       <button class="hit m-settings" aria-label="Settings"></button>
 
       <!-- Reusable chest-opening component (src/ui/chest.js) -->
-      <div id="chest" class="chest" aria-hidden="true">
+      <!-- Reusable chest-opening component (src/ui/chest.js) and themed-world
+           reveal (src/ui/themeReveal.js). The world rises from behind the
+           chest's front panel, so it appears to come up out of the chest. -->
+      <div id="chest" class="chest">
         <div class="chest-rays"></div>
         <div class="chest-light"></div>
-        <img class="chest-lid" src="assets/img/chest-lid.png" alt="" draggable="false">
+        <div class="chest-lidbox"><img class="chest-lid" src="assets/img/chest-lid.png" alt="" draggable="false"></div>
+        <div class="theme-world" aria-hidden="true"><div class="world-inner"></div></div>
+        <img class="chest-front" src="assets/img/chest-front.png" alt="" draggable="false">
         <div class="chest-sparks"></div>
+        <div class="world-sparkles"></div>
       </div>
 
       <h2 class="sr-only">Mystery Bonus: what connects the words?</h2>
@@ -104,8 +110,7 @@
 
       <!-- After a correct answer: the theme and the level's words -->
       <div id="m-reveal" class="m-card reveal" hidden>
-        <p class="kicker">The theme was</p>
-        <div id="m-theme" class="theme-tiles"></div>
+        <h2 id="m-unlocked" class="unlocked"></h2>
         <p id="m-gain" class="gain"></p>
         <div id="m-words" class="word-list"></div>
         <button id="m-continue" class="sbtn green">Continue</button>

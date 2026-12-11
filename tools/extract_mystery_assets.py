@@ -81,3 +81,14 @@ save('mystery-bottom.webp', base_open[SPLIT:].copy())
 
 # ---- Submit as a live element (pressed / disabled states) ----
 save('mystery-submit.png', cutout(M[1088:1212, 306:780].copy(), tol=30))
+
+# ---- Chest front panel as an overlay: the themed world rises from behind it,
+#      so it looks like it comes up out of the chest. (Includes the "?" lock.)
+FX0, FY0, FX1, FY1 = 205, 403, 885, 612  # starts where the lid ends (406)
+fh, fw = FY1 - FY0, FX1 - FX0
+yy2, xx2 = np.mgrid[0:fh, 0:fw].astype(np.float32)
+body = ((xx2 >= 8) & (xx2 <= fw - 9) & (yy2 >= 2)).astype(np.float32)
+lock2 = (np.hypot(xx2 - (540 - FX0), yy2 - (472 - FY0)) < 88).astype(np.float32)
+fa = cv2.GaussianBlur(np.maximum(body, lock2), (5, 5), 0)
+front = M[FY0:FY1, FX0:FX1].copy()
+save('chest-front.png', np.dstack([front, (fa * 255).astype(np.uint8)]))

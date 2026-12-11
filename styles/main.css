@@ -258,13 +258,16 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
 .hit.m-menu { left: 32px; top: 32px; width: 102px; height: 102px; }
 .hit.m-settings { left: 952px; top: 32px; width: 102px; height: 102px; }
 
-/* ---- chest (reusable component, src/ui/chest.js) ---- */
-.chest { position: absolute; left: 205px; top: 228px; width: 680px; height: 178px; perspective: 1100px; pointer-events: none; }
-.chest-lid { position: absolute; inset: 0; width: 680px; height: 178px; transform-origin: 50% 100%; z-index: 2; }
+/* ---- chest (reusable component, src/ui/chest.js) ----
+   Layers, back to front: rays, light, lid, themed world, chest front, sparks.
+   Positions are in stage px; the opening runs along y = 406. */
+.chest { position: absolute; inset: 0; pointer-events: none; }
+.chest-lidbox { position: absolute; left: 205px; top: 228px; width: 680px; height: 178px; perspective: 1100px; z-index: 2; }
+.chest-lid { position: absolute; inset: 0; width: 680px; height: 178px; transform-origin: 50% 100%; }
+.chest-front { position: absolute; left: 205px; top: 403px; width: 680px; height: 209px; z-index: 4; }
 .chest-light {
-  /* light pouring up out of the open chest: brightest along the opening,
-     fading fast downward so the chest front stays readable */
-  position: absolute; left: 50%; top: 100%; width: 860px; height: 520px; transform: translate(-50%, -78%);
+  /* light pouring up out of the open chest */
+  position: absolute; left: 545px; top: 406px; width: 860px; height: 520px; transform: translate(-50%, -78%);
   background:
     radial-gradient(ellipse 46% 12% at 50% 78%, #fffbe6 0%, rgba(255, 236, 170, .9) 55%, rgba(255, 200, 90, 0) 100%),
     radial-gradient(ellipse 50% 70% at 50% 80%, rgba(255, 214, 120, .85) 0%, rgba(255, 160, 40, .45) 40%, rgba(255, 120, 20, 0) 72%);
@@ -273,14 +276,14 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
   mix-blend-mode: screen; opacity: 0; transition: opacity .6s; z-index: 1;
 }
 .chest-rays {
-  position: absolute; left: 50%; top: 100%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px;
+  position: absolute; left: 545px; top: 406px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px;
   background: repeating-conic-gradient(from 0deg, rgba(255, 220, 130, .32) 0deg 7deg, rgba(255, 220, 130, 0) 7deg 22deg);
   -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 30%, transparent 62%);
   mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 30%, transparent 62%);
   mix-blend-mode: screen; opacity: 0; transition: opacity .8s; z-index: 0;
 }
-.chest-sparks { position: absolute; left: 50%; top: 92%; width: 0; height: 0; z-index: 3; }
-.chest-sparks i {
+.chest-sparks { position: absolute; left: 545px; top: 396px; width: 0; height: 0; z-index: 5; }
+.chest-sparks i, .world-sparkles i {
   position: absolute; left: 0; top: 0; width: var(--size); height: var(--size); border-radius: 50%;
   background: radial-gradient(circle, #fffbe0 0%, #ffd056 45%, rgba(255, 170, 40, 0) 72%);
   opacity: 0; animation: spark var(--dur) var(--delay) ease-out forwards;
@@ -306,6 +309,53 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
 .chest.opening .chest-light, .chest.open .chest-light { opacity: 1; }
 .chest.opening .chest-rays, .chest.open .chest-rays { opacity: .9; animation: rays 18s linear infinite; }
 @keyframes rays { to { transform: rotate(360deg); } }
+/* once the world is up, the light settles to a warm glow behind it */
+.chest.revealed .chest-light { opacity: .75; }
+.chest.revealed .chest-rays { opacity: .55; }
+
+/* ---- themed world (src/ui/themeReveal.js) ----
+   680 x 330 box whose bottom 60 px sit inside the chest; anything below the
+   box is clipped, so the world can start deep inside and rise out. */
+.theme-world {
+  position: absolute; left: 205px; top: 140px; width: 680px; height: 330px; z-index: 3;
+  clip-path: inset(-400px -300px 0 -300px);
+}
+.world-inner { width: 100%; height: 100%; transform-origin: 50% 100%; opacity: 0; transform: translateY(300px) scale(.3); }
+.world-inner svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 10px rgba(60, 20, 0, .55)); }
+.chest.revealing .world-inner { animation: world-rise 1.7s cubic-bezier(.22, .9, .28, 1) forwards; }
+.chest.revealed .world-inner { opacity: 1; transform: none; animation: none; }
+@keyframes world-rise {
+  0% { opacity: 0; transform: translateY(300px) scale(.3); }
+  12% { opacity: 1; }
+  62% { transform: translateY(-22px) scale(1.06); }
+  82% { transform: translateY(6px) scale(.99); }
+  100% { opacity: 1; transform: none; }
+}
+.world-sparkles { position: absolute; left: 205px; top: 120px; width: 680px; height: 300px; z-index: 5; }
+.world-sparkles i { left: auto; top: auto; animation: float-sparkle var(--dur) var(--delay) ease-in-out infinite; }
+@keyframes float-sparkle {
+  0%, 100% { opacity: 0; transform: translateY(10px) scale(.5); }
+  50% { opacity: .95; transform: translateY(-18px) scale(1); }
+}
+/* idle animation hooks for world SVGs */
+.theme-world .ws-spin { transform-box: view-box; transform-origin: var(--cx) var(--cy); animation: ws-spin 24s linear infinite; }
+.theme-world .ws-upright { transform-box: view-box; animation: ws-spin 24s linear infinite reverse; }
+.theme-world .ws-bulb { animation: ws-twinkle 2.4s ease-in-out infinite; }
+.theme-world .ws-wave { transform-box: view-box; animation: ws-wave 1.2s ease-in-out infinite alternate; }
+.theme-world .ws-bob { animation: ws-bob 3.2s ease-in-out infinite alternate; }
+@keyframes ws-spin { to { transform: rotate(360deg); } }
+@keyframes ws-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes ws-wave { from { transform: skewY(-5deg) scaleX(.94); } to { transform: skewY(5deg) scaleX(1.04); } }
+@keyframes ws-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+/* celebration line on the reveal card */
+.m-card .unlocked {
+  margin: 0; font-size: 64px; line-height: 1.05; letter-spacing: 1px; white-space: nowrap;
+  background: linear-gradient(#fff6cf 0%, #ffd66b 45%, #d79a1c 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 3px rgba(0,0,0,.7)); text-shadow: none;
+  animation: unlocked-pop .7s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+@keyframes unlocked-pop { from { transform: scale(.6); opacity: 0; } }
 
 /* ---- answer entry: blank until typing, a tile per letter, left to right ---- */
 .m-entry {
@@ -342,9 +392,6 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
   color: var(--cream-text); text-shadow: 0 2px 3px #000; animation: dlg .35s ease-out;
 }
 .m-card[hidden] { display: none; }
-.m-card .kicker { margin: 0; font-size: 42px; font-style: italic; }
-.theme-tiles { display: flex; gap: 10px; }
-.theme-tiles .tile { width: 112px; height: 116px; font-size: 68px; animation: flip .45s ease-in both; animation-delay: calc(var(--i) * 110ms); }
 .m-card .gain { margin: 0; font-size: 42px; color: #c9f7a8; }
 .word-list { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .wrow { display: flex; gap: 5px; }
