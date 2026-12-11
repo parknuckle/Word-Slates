@@ -6,8 +6,9 @@ Run from the repo root after tools/extract_assets.py:
 Every piece is existing artwork, cut as-is (no redrawing or resizing):
   header-logo.png      Wordslates logo        (Reference B)
   header-ribbon.png    subtitle ribbon        (Reference B)
-  curtain-left/right   velvet swags with the menu / settings buttons
-                       (the layout slides them toward the screen edges)
+  curtain-left/right   velvet swags (Solve Mode mockup), with the buttons
+                       filled out along the direction of the folds
+  btn-menu/settings    the round brass buttons, cut out separately
                        (Solve Mode mockup, which shows them full-bleed)
   board-band.webp      repeatable slice of the board (made from main-board.webp,
                        which tools/extract_assets.py cuts from Reference B)
@@ -16,8 +17,11 @@ Pieces sit on the dark stage backdrop, so their dark surroundings are keyed
 out by brightness and blend into it.
 """
 import os
+import sys
 import numpy as np
 import cv2
+sys.path.insert(0, os.path.dirname(__file__))
+from dirfill import dir_fill, dir_copy
 
 OUT = 'assets/img'
 B = cv2.imread('art/reference/reference-b-word-entry.png')
@@ -56,8 +60,39 @@ save('header-ribbon.png', rgba(rib, luma_key(rib, 24, 80) * edge_fade(*rib.shape
 
 # Curtain swags with their buttons (Solve Mode mockup has them uncut by a
 # phone frame). Stop above the marquee rail that starts lower down.
+# Menu / settings buttons, cut as circles so they can move with the logo.
+BTN_R = 47
+def button(cx, cy):
+    c = C[cy - 50:cy + 50, cx - 50:cx + 50].copy()
+    yy, xx = np.mgrid[0:100, 0:100].astype(np.float32)
+    a = np.clip(BTN_R + 0.5 - np.hypot(xx - 49.5, yy - 49.5), 0, 1)
+    return rgba(c, a)
+save('btn-menu.png', button(96, 69))
+save('btn-settings.png', button(933, 69))
+
+# Curtains without the buttons: fill the button area along the direction of
+# the velvet folds (they run diagonally), which carries the folds and the
+# fringe edge straight through.
+FOLD = (-0.72, 0.69)  # down-left on the left curtain
+def fill_button(reg, cx, d):
+    yy, xx = np.mgrid[0:reg.shape[0], 0:reg.shape[1]]
+    m = (np.hypot(xx - cx, yy - 69) < 51).astype(np.uint8)
+    blend = dir_fill(reg, m, d)            # velvet and backdrop: smooth along folds
+    copy = dir_copy(reg, m, d, 14)         # gold fringe: whole scallops, in step
+    gold_c = copy[..., 1].astype(int) > 80
+    streak = (blend[..., 1].astype(int) > 70) & ~gold_c
+    g = cv2.GaussianBlur(((gold_c | streak) & (m > 0)).astype(np.float32), (5, 5), 0)[..., None]
+    out = (copy * g + blend * (1 - g)).astype(np.uint8)
+    soft = cv2.GaussianBlur(out, (9, 9), 0)  # ease the dark gap under the copied fringe
+    sm = cv2.GaussianBlur((streak & (m > 0)).astype(np.float32), (9, 9), 0)[..., None]
+    return (soft * sm + out * (1 - sm)).astype(np.uint8)
+
+Cc = C.copy()
+Cc[0:200, 0:260] = fill_button(C[0:200, 0:260].copy(), 96, FOLD)
+Cc[0:200, 764:1024] = fill_button(C[0:200, 764:1024].copy(), 933 - 764, (-FOLD[0], FOLD[1]))
+
 def curtain(x0, x1, rail_side):
-    c = C[0:146, x0:x1].copy()
+    c = Cc[0:146, x0:x1].copy()
     h, w = c.shape[:2]
     a = luma_key(c, 14, 60)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -101,3 +136,8 @@ save('header-rail.png', rgba(rail, a))
 # layout repeats it to make the board taller on tall phones.
 board = cv2.imread(os.path.join(OUT, 'main-board.webp'))
 save('board-band.webp', board[273:331].copy(), 94)
+
+# Side bulb rails for the header, cut from the same board slice so the
+# marquee frame runs from the top of the screen down into the board.
+save('side-rail-left.png', rgba(board[273:331, 0:52].copy(), luma_key(board[273:331, 0:52], 18, 60)))
+save('side-rail-right.png', rgba(board[273:331, 792:844].copy(), luma_key(board[273:331, 792:844], 18, 60)))

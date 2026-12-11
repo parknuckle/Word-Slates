@@ -70,17 +70,32 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
    header (up to a point) and then the instruction panel. */
 .main-stage { width: 844px; display: flex; flex-direction: column; }
 
-.theater { position: relative; flex: none; height: 232px; }
-.theater .rail { position: absolute; left: -28px; top: 0; width: 900px; height: 40px; z-index: 2; pointer-events: none; }
-.theater .curtain { position: absolute; top: 20px; width: 250px; height: 146px; pointer-events: none; }
-.theater .curtain.left { left: -26px; }  /* drape runs off-screen; button moves clear of the logo */
-.theater .curtain.right { right: -26px; }
-.theater .logo { position: absolute; left: 149px; top: 47px; width: 546px; height: 82px; margin: 0; }
+.theater {
+  /* --t: space above the logo (grows on taller screens, clear of app bars)
+     --cap: the phone's top safe area, in stage px: the rail and curtains
+     reach up through it to the very top of the screen. */
+  --t: 70px; --cap: 0px;
+  position: relative; flex: none; height: calc(var(--t) + 215px);
+}
+.theater .rail { position: absolute; left: -28px; top: calc(-1 * var(--cap)); width: 900px; height: 40px; z-index: 2; pointer-events: none; }
+.theater .curtain { position: absolute; top: calc(18px - var(--cap)); width: 325px; height: 190px; pointer-events: none; }
+.theater .curtain.left { left: 14px; }
+.theater .curtain.right { right: 14px; }
+/* the board's bulb-lined side frame, continued up both edges to the screen top */
+.theater .side-rail {
+  position: absolute; top: calc(-1 * var(--cap)); bottom: -8px; width: 52px; pointer-events: none;
+  background: 0 0 / 52px 58px repeat-y;
+}
+.theater .side-rail.left { left: 0; background-image: url('../assets/img/side-rail-left.png'); }
+.theater .side-rail.right { right: 0; background-image: url('../assets/img/side-rail-right.png'); background-position: 0 0; }
+.theater .logo { position: absolute; left: 149px; top: calc(var(--t) + 30px); width: 546px; height: 82px; margin: 0; }
 .theater .logo img { display: block; width: 546px; height: 82px; }
-.theater .ribbon { position: absolute; left: 125px; top: 145px; width: 594px; height: 68px; pointer-events: none; }
-.theater .hit { top: 44px; width: 88px; height: 88px; }
-.theater .hit.menu { left: 26px; }
-.theater .hit.settings { left: 735px; }
+.theater .ribbon { position: absolute; left: 125px; top: calc(var(--t) + 128px); width: 594px; height: 68px; pointer-events: none; }
+.theater .hit { top: calc(var(--t) + 24px); width: 94px; height: 94px; }
+.theater .hit img { display: block; width: 94px; height: 94px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
+.theater .hit:active img { transform: scale(.95); }
+.theater .hit.menu { left: 30px; }
+.theater .hit.settings { left: 720px; }
 .stage-gap { flex: 1 1 0; min-height: 4px; max-height: 44px; }
 .board-block { position: relative; flex: none; display: flex; flex-direction: column; --bands: 0; }
 .bb-top    { height: 273px; background: url('../assets/img/main-board.webp') 0 0 / 844px 639px no-repeat; }

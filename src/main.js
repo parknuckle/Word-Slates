@@ -224,23 +224,28 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') { if (dialog.isOpen) dialog.close(); else if (!ui.busy) backToBoard(); }
 });
 
-// Main Board height budget (stage px). Fixed parts total ~1100; on taller
-// phones the board gains repeat slices (58 px each, up to 4) after a little
-// extra space under the header, and the rest goes to the instruction panel.
-const MAIN_MIN_H = 1100, BAND = 58;
-let mainBands = -1;
+// Main Board height budget (stage px). Fixed parts total ~1150. On taller
+// phones spare height first opens room above the logo (so app bars and
+// notches never cover it), then the board gains repeat slices (58 px each,
+// up to 4), and the rest goes to the instruction panel.
+const MAIN_MIN_H = 1155, BAND = 58;
+let mainLayout = '';
 fitStage($('main-stage'), {
   w: 844, h: MAIN_MIN_H, flexible: true,
-  onFit(stageH) {
-    const spare = stageH - MAIN_MIN_H;
-    const bands = Math.max(0, Math.min(4, Math.floor(((spare - 40) * 0.6) / BAND)));
-    if (bands === mainBands) return;
-    mainBands = bands;
+  onFit(stageH, cap) {
+    const spare = Math.max(0, stageH - MAIN_MIN_H);
+    const extraTop = Math.min(130, spare * 0.5);
+    const bands = Math.max(0, Math.min(4, Math.floor(((spare - extraTop - 40) * 0.6) / BAND)));
+    const theater = document.querySelector('.theater');
+    theater.style.setProperty('--t', `${70 + extraTop}px`);
+    theater.style.setProperty('--cap', `${cap}px`);
+    const key = `${bands}`;
+    if (key === mainLayout) return;
+    mainLayout = key;
     document.querySelector('.board-block').style.setProperty('--bands', bands);
     if (state) renderMain();
   },
 });
-fitStage($('solve-stage'), { w: 1024, h: 1536 });
 
 async function start() {
   const data = await fetch('data/levels.json').then((r) => r.json());

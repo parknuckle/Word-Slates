@@ -17,7 +17,7 @@ export function fitStage(stage, { w, h, flexible = false, onFit }) {
     const x = (aw - w * s) / 2;
     const y = top + (ah - sh * s) / 2;
     stage.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
-    onFit?.(sh);
+    onFit?.(sh, top / s);
   };
   fit();
   addEventListener('resize', fit);
