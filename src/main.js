@@ -247,6 +247,8 @@ fitStage($('main-stage'), {
   },
 });
 
+fitStage($('solve-stage'), { w: 1024, h: 1536 });
+
 async function start() {
   const data = await fetch('data/levels.json').then((r) => r.json());
   const level = normaliseLevel(data.levels[0]);
