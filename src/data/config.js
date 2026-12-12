@@ -26,6 +26,10 @@ export const STARTING_COINS = 0;
 // Mystery Bonus round. Placeholders to tune; the reward is REWARDS.mystery*.
 export const MYSTERY = {
   tries: 3, // wrong answers allowed before the round ends without the bonus
-  minLength: 3, // shorter entries are refused without using a try
-  maxLength: 14, // longest entry the board accepts
+  // Show one blank tile per letter of the answer (an intentional clue). A
+  // level can override with "mysteryShowLength" in data/levels.json. When on,
+  // entries are capped at that length and must fill every tile.
+  showLength: true,
+  minLength: 3, // free-length mode: shorter entries are refused, no try used
+  maxLength: 14, // free-length mode: longest entry the board accepts
 };

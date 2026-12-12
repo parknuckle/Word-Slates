@@ -5,17 +5,25 @@ import { MYSTERY, REWARDS } from '../data/config.js';
 const ENTRY_W = 820; // usable width inside the entry board (stage px)
 const TILE = 84, GAP = 8;
 
-/** Entry board: empty until typing; one wooden tile per letter, left to right. */
+/**
+ * Entry board. With the length shown: a row of blank wooden tiles that fill
+ * left to right. Otherwise: empty until typing, one tile per letter.
+ */
 export function renderEntry(el, m) {
   const n = m.input.length;
-  const tw = n ? Math.min(TILE, (ENTRY_W - GAP * (n - 1)) / n) : TILE;
+  const count = m.slots || n;
+  const tw = count ? Math.min(TILE, (ENTRY_W - GAP * (count - 1)) / count) : TILE;
   el.style.setProperty('--mt', `${tw}px`);
-  el.replaceChildren(...[...m.input].map((ch, i) => {
-    const t = tile(ch);
+  el.classList.toggle('slots', !!m.slots);
+  const tiles = [];
+  for (let i = 0; i < count; i++) {
+    const t = tile(m.input[i] || '', i < n ? '' : 'blank');
     if (i === n - 1) t.classList.add('drop');
-    return t;
-  }));
-  el.setAttribute('aria-label', n ? `Your answer: ${m.input}` : 'Your answer: empty');
+    tiles.push(t);
+  }
+  el.replaceChildren(...tiles);
+  const of = m.slots ? ` (${n} of ${m.slots} letters)` : '';
+  el.setAttribute('aria-label', n ? `Your answer: ${m.input}${of}` : m.slots ? `Your answer: ${m.slots} blank letters` : 'Your answer: empty');
 }
 
 export function renderControls(dom, m, busy) {
@@ -23,7 +31,7 @@ export function renderControls(dom, m, busy) {
   dom.keyboard.classList.toggle('off', !open);
   dom.clear.disabled = !open || !m.input;
   dom.back.disabled = !open || !m.input;
-  dom.submit.disabled = !open || m.input.length < MYSTERY.minLength;
+  dom.submit.disabled = !open || m.input.length < (m.slots ? 1 : MYSTERY.minLength);
 }
 
 export function renderReward(el) {

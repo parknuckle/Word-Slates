@@ -38,7 +38,7 @@ docs/                 checkpoint notes
 - Solving pays the word's points (from `data/levels.json`) plus a bonus per unused guess, and coins (`REWARDS` in `src/data/config.js`, placeholders). Spending coins never reduces points.
 - Answers are 5-7 letters (6 worth more than 5, 7 the most), ordered from most indirect to most direct clue. `npm test` checks every level against these rules.
 - Guesses must be real words from the dictionary. A non-word is refused without using a guess.
-- Mystery Bonus: any length, letters only, alternates via `mysteryAccept` in the level data. `MYSTERY` in `src/data/config.js` sets tries (3) and min/max length; the bonus is `REWARDS.mystery*`. A wrong final answer ends the round without the bonus or revealing the theme.
+- Mystery Bonus: shows one blank tile per letter of the answer (`MYSTERY.showLength`, or `mysteryShowLength` per level); entries must fill every tile, and an incomplete entry uses no try. Letters only; alternates via `mysteryAccept`. `MYSTERY` in `src/data/config.js` sets tries (3); the bonus is `REWARDS.mystery*`. A wrong final answer ends the round without the bonus or revealing the theme.
 
 ## Status
 
@@ -51,6 +51,7 @@ docs/                 checkpoint notes
 - [x] Solve Mode (Dec 11): separate screen per word, 4 included guesses + bonus rows for 10 and 30 coins,
       buy-or-give-up offer when out of tries, back arrow to the board, placeholder rewards paid on solve
 - [x] Mystery Bonus (Dec 11): separate screen after all words; free-length answer shown as tiles (no length hint); 3 tries; chest-opening animation (`src/ui/chest.js`, reusable) and theme reveal; placeholder level-complete card
+- [x] Level 1 is Carnival (Dec 11): RIDES, SNACKS, PRIZE, TICKET, GAMES; mystery CARNIVAL shown as 8 blank tiles; carnival midway reveal (`tools/themes/carnival_world.py`). The earlier Circus world is kept in `assets/themes/circus/` for a future level
 - [x] Themed-world reveal (Dec 11): the level's miniature world (`reveal.world` in the level data, an SVG in `assets/themes/<theme>/`) rises out of the opened chest, settles and keeps moving; "<THEME> UNLOCKED!" celebration. Circus world drawn by `tools/themes/circus_world.py`
 - [ ] Final rewards and retry policy, level progression
 - [ ] Checkpoint 6: device testing

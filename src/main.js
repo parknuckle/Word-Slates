@@ -118,7 +118,11 @@ function mSubmit() {
   const r = MY.submit(mystery, state);
   if (!r) return;
   if (r.status === 'empty') { nudge(mdom.entry); mBanner('Type the theme first', 'bad'); return; }
-  if (r.status === 'short') { nudge(mdom.entry); mBanner('Keep going: that is too short', 'bad'); return; }
+  if (r.status === 'short') {
+    nudge(mdom.entry);
+    mBanner(mystery.slots ? `Fill all ${mystery.slots} letters` : 'Keep going: that is too short', 'bad');
+    return;
+  }
   if (r.status === 'wrong') {
     nudge(mdom.entry);
     mBanner(`Not quite! ${s(r.triesLeft, 'try', 'tries')} left`, 'bad');

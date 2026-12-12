@@ -14,10 +14,12 @@ const dict = createDictionary({
   deny: read('data/dictionary/deny.txt'),
 });
 
-test('Circus level 1 is exactly TRICK, AMAZE, FLYING, CANOPY, TICKET', () => {
-  const circus = levels.find((l) => l.id === 'circus-1');
-  assert.equal(circus.mystery, 'CIRCUS');
-  assert.deepEqual(circus.words.map((w) => w.answer), ['TRICK', 'AMAZE', 'FLYING', 'CANOPY', 'TICKET']);
+test('Level 1 is Carnival: RIDES, SNACKS, PRIZE, TICKET, GAMES; mystery CARNIVAL', () => {
+  const lv = levels.find((l) => l.number === 1);
+  assert.equal(lv.category, 'Carnival');
+  assert.equal(lv.mystery, 'CARNIVAL');
+  assert.deepEqual(lv.words.map((w) => w.answer), ['RIDES', 'SNACKS', 'PRIZE', 'TICKET', 'GAMES']);
+  assert.equal(lv.reveal.world, 'assets/themes/carnival/world.svg');
 });
 
 test('every level follows the word rules (5-7 letters, order, points, in dictionary)', () => {
@@ -43,7 +45,7 @@ test('level checks catch broken content', () => {
 });
 
 test('dictionary accepts familiar words, plurals and forms; rejects non-words', () => {
-  for (const w of ['CRANE', 'TRICKS', 'AMAZED', 'TICKETS', 'FLYING', 'STARES', 'QUIET']) assert.ok(dict.has(w), w);
+  for (const w of ['CRANE', 'TRICKS', 'AMAZED', 'TICKETS', 'PRIZES', 'SNACK', 'QUIET']) assert.ok(dict.has(w), w);
   for (const w of ['ABCDE', 'XQZTR', 'ROATE', 'TRCIK']) assert.ok(!dict.has(w), w);
   assert.ok(dict.size > 15000);
 });
@@ -56,13 +58,13 @@ test('allow and deny lists adjust the dictionary', () => {
 
 test('a non-word is refused without using a guess; a real wrong word uses one', () => {
   const st = L.createLevelState(levels[0]);
-  L.selectWord(st, 0); // TRICK
+  L.selectWord(st, 0); // RIDES
   'ABCDE'.split('').forEach((c) => L.typeLetter(st, c));
   assert.deepEqual(L.submit(st, dict.has), { status: 'invalid' });
   assert.equal(st.words[0].guesses.length, 0);
   assert.equal(st.words[0].input, 'ABCDE'); // kept so the player can fix it
   L.clearInput(st);
-  'BRICK'.split('').forEach((c) => L.typeLetter(st, c));
+  'SIDES'.split('').forEach((c) => L.typeLetter(st, c));
   assert.equal(L.submit(st, dict.has).status, 'open');
   assert.equal(L.guessesLeft(st.words[0]), 3);
 });
@@ -70,5 +72,5 @@ test('a non-word is refused without using a guess; a real wrong word uses one', 
 test('six-letter answers pay more than five-letter ones', () => {
   const st = L.createLevelState(levels[0]);
   const solve = (i) => { L.selectWord(st, i); st.words[i].answer.split('').forEach((c) => L.typeLetter(st, c)); return L.submit(st, dict.has).points; };
-  assert.ok(solve(4) > solve(0)); // TICKET vs TRICK, both first try
+  assert.ok(solve(3) > solve(0)); // TICKET vs RIDES, both first try
 });

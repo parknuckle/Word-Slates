@@ -5,7 +5,10 @@
 // World SVGs can use these classes for idle animation:
 //   .ws-spin    rotate (set --cx/--cy to the centre, in SVG units)
 //   .ws-upright counter-rotate (gondolas, cars); set transform-origin inline
-//   .ws-bulb    twinkle      .ws-wave  flutter      .ws-bob  float
+//   .ws-bulb    off until the world settles, then on (--on delay) and
+//               twinkling (--tw delay)
+//   .ws-slide   slides by --slide and loops (carousel horses circling)
+//   .ws-wave    flutter      .ws-bob  float
 const RISE_MS = 1700;
 
 export function createThemeReveal(root) {
