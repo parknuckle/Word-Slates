@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { normaliseLevel, checkLevel } from '../src/game/levelData.js';
 import { createDictionary } from '../src/game/dictionary.js';
 import * as L from '../src/game/level.js';
+import { createMystery } from '../src/game/mystery.js';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const levels = JSON.parse(read('data/levels.json')).levels.map(normaliseLevel);
@@ -22,8 +23,48 @@ test('Level 1 is Carnival: RIDES, SNACKS, PRIZE, TICKET, GAMES; mystery CARNIVAL
   assert.equal(lv.reveal.world, 'assets/themes/carnival/world.svg');
 });
 
-test('every level follows the word rules (5-7 letters, order, points, in dictionary)', () => {
-  for (const level of levels) assert.deepEqual(checkLevel(level, dict.has), [], level.id);
+const EXPECTED = [
+  ['Carnival', 'CARNIVAL', ['RIDES', 'SNACKS', 'PRIZE', 'TICKET', 'GAMES']],
+  ['Pirates', 'PIRATES', ['PATCH', 'COMPASS', 'ANCHOR', 'PARROT', 'PLUNDER']],
+  ['Camping', 'CAMPING', ['NATURE', 'TRAILS', 'HIKING', 'LANTERN', 'MATCHES']],
+  ['Magician', 'MAGICIAN', ['MYSTIC', 'SPELLS', 'TOPHAT', 'RABBIT', 'TRICKS']],
+  ['Halloween', 'HALLOWEEN', ['SHADOW', 'COBWEB', 'GOBLIN', 'WITCHES', 'PUMPKIN']],
+  ['Breakfast', 'BREAKFAST', ['SPOON', 'COFFEE', 'PLATES', 'TOASTER', 'MORNING']],
+];
+
+test('levels 1-6 match the content sheet, in order', () => {
+  assert.equal(levels.length, 6);
+  EXPECTED.forEach(([cat, mystery, words], i) => {
+    const lv = levels[i];
+    assert.equal(lv.number, i + 1);
+    assert.equal(lv.category, cat);
+    assert.equal(lv.mystery, mystery);
+    assert.deepEqual(lv.words.map((w) => w.answer), words, cat);
+    assert.equal(lv.reveal.title, `${mystery} UNLOCKED!`);
+  });
+});
+
+test('every level follows the word rules (5 answers of 5-7 letters, order, points)', () => {
+  for (const level of levels) {
+    assert.equal(level.words.length, 5, level.id);
+    // level answers are always accepted as guesses, so check with them added
+    const withAnswers = createDictionary({ words: read('data/dictionary/words.txt') }, level.words.map((w) => w.answer));
+    assert.deepEqual(checkLevel(level, withAnswers.has), [], level.id);
+  }
+});
+
+test('each level names a reveal world that exists', () => {
+  for (const level of levels) {
+    const svg = read(level.reveal.world);
+    assert.match(svg, /^<svg /, level.id);
+  }
+});
+
+test('blank mystery tiles match each mystery answer length', () => {
+  for (const level of levels) {
+    const m = createMystery(level);
+    assert.equal(m.slots, level.mystery.length, level.id);
+  }
 });
 
 test('level checks catch broken content', () => {

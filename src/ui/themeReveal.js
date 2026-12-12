@@ -9,6 +9,8 @@
 //               twinkling (--tw delay)
 //   .ws-slide   slides by --slide and loops (carousel horses circling)
 //   .ws-wave    flutter      .ws-bob  float
+//   .ws-flicker firelight    .ws-rock gentle rocking (set transform-origin inline)
+// Shared drawing helpers for new worlds: tools/themes/scene.py
 const RISE_MS = 1700;
 
 export function createThemeReveal(root) {

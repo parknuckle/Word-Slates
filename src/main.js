@@ -1,4 +1,5 @@
 import * as L from './game/level.js';
+import { STARTING_COINS } from './data/config.js';
 import { normaliseLevel, checkLevel } from './game/levelData.js';
 import { loadDictionary } from './game/dictionary.js';
 import { fitStage } from './ui/fit.js';
@@ -25,12 +26,15 @@ const mdom = {
   clear: $('m-clear'), submit: $('m-submit'), back: $('m-back'), reward: $('m-reward'),
   reveal: $('m-reveal'), unlocked: $('m-unlocked'), gain: $('m-gain'), words: $('m-words'),
   complete: $('m-complete'), summary: $('m-summary'), score: $('m-score'), coins: $('m-coins'),
+  title: $('m-complete-title'), again: $('m-again'),
 };
 const chest = createChest($('chest'));
 const world = createThemeReveal($('chest'));
 const dialog = createDialog($('dialog'));
 
-let level; // the level's content (data/levels.json)
+let levels = []; // every level's content (data/levels.json), in play order
+let levelIndex = 0;
+let level; // the current level's content
 let state; // set once level data and the dictionary have loaded
 let mystery; // Mystery Bonus round state
 let mBusy = false;
@@ -52,7 +56,9 @@ function renderCounters() {
 function renderMain(opts) {
   renderBoard(dom.board, state, openWord, opts);
   const ready = L.allAttempted(state);
-  dom.prompt.textContent = ready ? 'All words attempted! Tap here for the Mystery Bonus.' : 'Tap a word to solve it';
+  dom.prompt.textContent = ready
+    ? `Level ${level.number}: all words attempted! Tap here for the Mystery Bonus.`
+    : `Level ${level.number} · Tap a word to solve it`;
   dom.prompt.classList.toggle('ready', ready);
   renderCounters();
 }
@@ -154,8 +160,14 @@ function showComplete() {
   mdom.complete.hidden = false;
 }
 
-function newGame() {
-  state = L.createLevelState(level);
+/**
+ * Start level i (0-based). Score and coins carry over from the previous level;
+ * a new game starts from zero.
+ */
+function startLevel(i, totals = { score: 0, coins: STARTING_COINS }) {
+  levelIndex = Math.max(0, Math.min(levels.length - 1, i));
+  level = levels[levelIndex];
+  state = L.createLevelState(level, totals);
   mystery = MY.createMystery(level);
   mBusy = false;
   chest.reset();
@@ -163,9 +175,19 @@ function newGame() {
   world.load(level.reveal?.world);
   mdom.reveal.hidden = true;
   mdom.complete.hidden = true;
+  mdom.title.textContent = `Level ${level.number} complete!`;
+  const last = levelIndex === levels.length - 1;
+  mdom.again.textContent = last ? 'Play again' : `Next: Level ${levels[levelIndex + 1].number}`;
   renderMystery();
   renderMain();
   show('main');
+}
+
+function newGame() { startLevel(0); }
+
+function nextLevel() {
+  if (levelIndex < levels.length - 1) startLevel(levelIndex + 1, { score: state.score, coins: state.coins });
+  else newGame();
 }
 
 // ---------- entry ----------
@@ -319,7 +341,7 @@ mdom.clear.addEventListener('click', mClear);
 mdom.back.addEventListener('click', mBackspace);
 mdom.submit.addEventListener('click', mSubmit);
 $('m-continue').addEventListener('click', showComplete);
-$('m-again').addEventListener('click', newGame);
+$('m-again').addEventListener('click', nextLevel);
 renderReward(mdom.reward);
 
 addEventListener('keydown', (e) => {
@@ -365,15 +387,21 @@ fitStage($('mystery-stage'), { w: 1086, h: 1778 });
 
 async function start() {
   const data = await fetch('data/levels.json').then((r) => r.json());
-  level = normaliseLevel(data.levels[0]);
-  const answers = level.words.map((w) => w.answer);
+  levels = data.levels.map(normaliseLevel).sort((a, b) => a.number - b.number);
+  // level answers are always accepted as guesses, alongside the dictionary
+  const answers = levels.flatMap((lv) => lv.words.map((w) => w.answer));
   try {
     dict = await loadDictionary('data/dictionary/', answers);
   } catch (e) {
     console.warn('Guess dictionary unavailable; accepting any word.', e);
   }
-  const problems = checkLevel(level, dict.has);
-  if (problems.length) console.warn('Level data problems:\n' + problems.join('\n'));
-  newGame();
+  for (const lv of levels) {
+    const problems = checkLevel(lv, dict.has);
+    if (problems.length) console.warn('Level data problems:\n' + problems.join('\n'));
+  }
+  // #level-3 opens Level 3 directly (handy for reviewing content)
+  const m = /^#level-(\d+)$/.exec(location.hash);
+  const i = m ? levels.findIndex((lv) => lv.number === Number(m[1])) : 0;
+  startLevel(i < 0 ? 0 : i);
 }
 start();

@@ -53,5 +53,6 @@ docs/                 checkpoint notes
 - [x] Mystery Bonus (Dec 11): separate screen after all words; free-length answer shown as tiles (no length hint); 3 tries; chest-opening animation (`src/ui/chest.js`, reusable) and theme reveal; placeholder level-complete card
 - [x] Level 1 is Carnival (Dec 11): RIDES, SNACKS, PRIZE, TICKET, GAMES; mystery CARNIVAL shown as 8 blank tiles; carnival midway reveal (`tools/themes/carnival_world.py`). The earlier Circus world is kept in `assets/themes/circus/` for a future level
 - [x] Themed-world reveal (Dec 11): the level's miniature world (`reveal.world` in the level data, an SVG in `assets/themes/<theme>/`) rises out of the opened chest, settles and keeps moving; "<THEME> UNLOCKED!" celebration. Circus world drawn by `tools/themes/circus_world.py`
-- [ ] Final rewards and retry policy, level progression
+- [x] Levels 1–6 (Dec 12): Carnival, Pirates, Camping, Magician, Halloween, Breakfast, each with its own miniature world (`tools/themes/<theme>_world.py`, shared helpers in `tools/themes/scene.py`). Next-level button; score and coins carry over; `#level-N` opens a level directly for review
+- [ ] Final rewards and retry policy, saved progress
 - [ ] Checkpoint 6: device testing

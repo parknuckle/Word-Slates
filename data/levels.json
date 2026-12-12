@@ -1,5 +1,5 @@
 {
-  "_about": "Level content, kept apart from game code. Words are listed in play order: least revealing first, most direct last. letters must match the answer (5-7). points: 5 letters standard, 6 more, 7 most. difficulty: 1 (easy to guess) to 5 (hard). association: 1 (most indirect) to 5 (most direct clue to the mystery). Points and difficulty are first-pass values to tune after playtesting. reveal.world: the miniature world shown when the mystery is solved (an SVG in assets/themes/<theme>/); reveal.title: the celebration line (default '<MYSTERY> UNLOCKED!').",
+  "_about": "Level content, kept apart from game code. Words are listed in play order: least revealing first, most direct last. letters must match the answer (5-7). points: 5 letters standard, 6 more, 7 most. difficulty: 1 (easy to guess) to 5 (hard). association: 1 (most indirect) to 5 (most direct clue to the mystery). Points and difficulty are first-pass values to tune after playtesting. status: approved / proposed / draft (content review state, not used by the game). reveal.world: the miniature world shown when the mystery is solved (an SVG in assets/themes/<theme>/); reveal.title: the celebration line (default '<MYSTERY> UNLOCKED!').",
   "levels": [
     {
       "id": "carnival-1",
@@ -7,15 +7,106 @@
       "mystery": "CARNIVAL",
       "category": "Carnival",
       "words": [
-        { "answer": "RIDES", "letters": 5, "points": 100, "difficulty": 2, "association": 1, "note": "Carnival rides and attractions" },
+        { "answer": "RIDES", "letters": 5, "points": 100, "difficulty": 3, "association": 1, "note": "Carnival rides and attractions" },
         { "answer": "SNACKS", "letters": 6, "points": 150, "difficulty": 3, "association": 2, "note": "Food sold at carnival stands" },
-        { "answer": "PRIZE", "letters": 5, "points": 100, "difficulty": 3, "association": 3, "note": "Rewards won at carnival games" },
+        { "answer": "PRIZE", "letters": 5, "points": 100, "difficulty": 4, "association": 3, "note": "Rewards won at carnival games" },
         { "answer": "TICKET", "letters": 6, "points": 150, "difficulty": 2, "association": 4, "note": "Admission or ride entry" },
         { "answer": "GAMES", "letters": 5, "points": 100, "difficulty": 2, "association": 5, "note": "Midway games and booths" }
       ],
       "reveal": {
         "world": "assets/themes/carnival/world.svg",
         "title": "CARNIVAL UNLOCKED!"
+      },
+      "status": "approved"
+    },
+    {
+      "id": "pirates-1",
+      "number": 2,
+      "mystery": "PIRATES",
+      "category": "Pirates",
+      "status": "proposed",
+      "words": [
+        { "answer": "PATCH", "letters": 5, "points": 100, "difficulty": 4, "association": 1, "note": "pirate eye patch; also everyday meanings" },
+        { "answer": "COMPASS", "letters": 7, "points": 200, "difficulty": 3, "association": 2, "note": "navigation" },
+        { "answer": "ANCHOR", "letters": 6, "points": 150, "difficulty": 3, "association": 3, "note": "ship-related object" },
+        { "answer": "PARROT", "letters": 6, "points": 150, "difficulty": 2, "association": 4, "note": "pirate companion" },
+        { "answer": "PLUNDER", "letters": 7, "points": 200, "difficulty": 2, "association": 5, "note": "taking treasure" }
+      ],
+      "reveal": {
+        "world": "assets/themes/pirates/world.svg",
+        "title": "PIRATES UNLOCKED!"
+      }
+    },
+    {
+      "id": "camping-1",
+      "number": 3,
+      "mystery": "CAMPING",
+      "category": "Camping",
+      "status": "proposed",
+      "words": [
+        { "answer": "NATURE", "letters": 6, "points": 150, "difficulty": 4, "association": 1, "note": "the outdoors" },
+        { "answer": "TRAILS", "letters": 6, "points": 150, "difficulty": 3, "association": 2, "note": "paths for exploring" },
+        { "answer": "HIKING", "letters": 6, "points": 150, "difficulty": 3, "association": 3, "note": "outdoor activity" },
+        { "answer": "LANTERN", "letters": 7, "points": 200, "difficulty": 2, "association": 4, "note": "campsite lighting" },
+        { "answer": "MATCHES", "letters": 7, "points": 200, "difficulty": 2, "association": 5, "note": "starting a campfire" }
+      ],
+      "reveal": {
+        "world": "assets/themes/camping/world.svg",
+        "title": "CAMPING UNLOCKED!"
+      }
+    },
+    {
+      "id": "magician-1",
+      "number": 4,
+      "mystery": "MAGICIAN",
+      "category": "Magician",
+      "status": "draft",
+      "words": [
+        { "answer": "MYSTIC", "letters": 6, "points": 150, "difficulty": 4, "association": 1, "note": "mystery and supernatural" },
+        { "answer": "SPELLS", "letters": 6, "points": 150, "difficulty": 3, "association": 2, "note": "magical words or actions" },
+        { "answer": "TOPHAT", "letters": 6, "points": 150, "difficulty": 3, "association": 3, "note": "classic stage prop" },
+        { "answer": "RABBIT", "letters": 6, "points": 150, "difficulty": 2, "association": 4, "note": "familiar trick reveal" },
+        { "answer": "TRICKS", "letters": 6, "points": 150, "difficulty": 2, "association": 5, "note": "illusions and performances" }
+      ],
+      "reveal": {
+        "world": "assets/themes/magician/world.svg",
+        "title": "MAGICIAN UNLOCKED!"
+      }
+    },
+    {
+      "id": "halloween-1",
+      "number": 5,
+      "mystery": "HALLOWEEN",
+      "category": "Halloween",
+      "status": "draft",
+      "words": [
+        { "answer": "SHADOW", "letters": 6, "points": 150, "difficulty": 4, "association": 1, "note": "spooky shadows" },
+        { "answer": "COBWEB", "letters": 6, "points": 150, "difficulty": 3, "association": 2, "note": "spooky decoration" },
+        { "answer": "GOBLIN", "letters": 6, "points": 150, "difficulty": 3, "association": 3, "note": "Halloween creature" },
+        { "answer": "WITCHES", "letters": 7, "points": 200, "difficulty": 2, "association": 4, "note": "classic characters" },
+        { "answer": "PUMPKIN", "letters": 7, "points": 200, "difficulty": 2, "association": 5, "note": "carved decoration" }
+      ],
+      "reveal": {
+        "world": "assets/themes/halloween/world.svg",
+        "title": "HALLOWEEN UNLOCKED!"
+      }
+    },
+    {
+      "id": "breakfast-1",
+      "number": 6,
+      "mystery": "BREAKFAST",
+      "category": "Breakfast",
+      "status": "draft",
+      "words": [
+        { "answer": "SPOON", "letters": 5, "points": 100, "difficulty": 4, "association": 1, "note": "table utensil" },
+        { "answer": "COFFEE", "letters": 6, "points": 150, "difficulty": 3, "association": 2, "note": "morning drink" },
+        { "answer": "PLATES", "letters": 6, "points": 150, "difficulty": 3, "association": 3, "note": "serving dishes" },
+        { "answer": "TOASTER", "letters": 7, "points": 200, "difficulty": 2, "association": 4, "note": "kitchen appliance" },
+        { "answer": "MORNING", "letters": 7, "points": 200, "difficulty": 2, "association": 5, "note": "indirect time-of-day clue" }
+      ],
+      "reveal": {
+        "world": "assets/themes/breakfast/world.svg",
+        "title": "BREAKFAST UNLOCKED!"
       }
     }
   ]
