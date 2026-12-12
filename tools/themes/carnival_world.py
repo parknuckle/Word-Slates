@@ -164,12 +164,14 @@ def horse(x, base_y, color, d):
     A(f'<g class="ws-bob" style="animation-delay:-{d:.2f}s;animation-duration:1.6s">')
     A(f'<line x1="{x}" y1="{KEAVE+4}" x2="{x}" y2="{KFLOOR}" stroke="url(#cg-brassH)" stroke-width="3"/>')
     y = base_y
+    # drawn facing right; mirrored about the pole so it faces the way the strip travels (left)
+    A(f'<g transform="translate({2*x} 0) scale(-1 1)">')
     A(f'<path d="M{x-17} {y} q4 -12 20 -10 q10 0 14 -8 l5 -6 q4 -3 6 2 l-2 7 q-2 6 -8 9 q2 12 -6 16 '
       f'l2 14 h-4 l-3 -12 h-14 l-2 12 h-4 l0 -14 q-8 -4 -4 -10 Z" fill="url(#cg-horse)" stroke="#6b4a22" stroke-width="1.1"/>')
     A(f'<path d="M{x+16} {y-23} q-6 2 -6 10" fill="none" stroke="{GOLD}" stroke-width="2.4"/>')  # mane
     A(f'<path d="M{x-6} {y-9} h12 v6 h-12 Z" fill="{color}" stroke="{GOLD}" stroke-width="1"/>')  # saddle
     A(f'<path d="M{x-17} {y} q-6 -2 -8 6" fill="none" stroke="{GOLD}" stroke-width="2"/>')  # tail
-    A('</g>')
+    A('</g></g>')
 
 # the horses circle: a strip of horses slides left and loops seamlessly
 SP = 58  # spacing; strip period = 3 horses

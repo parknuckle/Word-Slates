@@ -208,53 +208,60 @@
 <g clip-path="url(#cg-kIn)"><g class="ws-slide" style="--slide:-174px">
 <g class="ws-bob" style="animation-delay:-0.00s;animation-duration:1.6s">
 <line x1="152" y1="154" x2="152" y2="252" stroke="url(#cg-brassH)" stroke-width="3"/>
+<g transform="translate(304 0) scale(-1 1)">
 <path d="M135 212 q4 -12 20 -10 q10 0 14 -8 l5 -6 q4 -3 6 2 l-2 7 q-2 6 -8 9 q2 12 -6 16 l2 14 h-4 l-3 -12 h-14 l-2 12 h-4 l0 -14 q-8 -4 -4 -10 Z" fill="url(#cg-horse)" stroke="#6b4a22" stroke-width="1.1"/>
 <path d="M168 189 q-6 2 -6 10" fill="none" stroke="#e7b43c" stroke-width="2.4"/>
 <path d="M146 203 h12 v6 h-12 Z" fill="#c8212b" stroke="#e7b43c" stroke-width="1"/>
 <path d="M135 212 q-6 -2 -8 6" fill="none" stroke="#e7b43c" stroke-width="2"/>
-</g>
+</g></g>
 <g class="ws-bob" style="animation-delay:-0.50s;animation-duration:1.6s">
 <line x1="210" y1="154" x2="210" y2="252" stroke="url(#cg-brassH)" stroke-width="3"/>
+<g transform="translate(420 0) scale(-1 1)">
 <path d="M193 222 q4 -12 20 -10 q10 0 14 -8 l5 -6 q4 -3 6 2 l-2 7 q-2 6 -8 9 q2 12 -6 16 l2 14 h-4 l-3 -12 h-14 l-2 12 h-4 l0 -14 q-8 -4 -4 -10 Z" fill="url(#cg-horse)" stroke="#6b4a22" stroke-width="1.1"/>
 <path d="M226 199 q-6 2 -6 10" fill="none" stroke="#e7b43c" stroke-width="2.4"/>
 <path d="M204 213 h12 v6 h-12 Z" fill="#1f7f86" stroke="#e7b43c" stroke-width="1"/>
 <path d="M193 222 q-6 -2 -8 6" fill="none" stroke="#e7b43c" stroke-width="2"/>
-</g>
+</g></g>
 <g class="ws-bob" style="animation-delay:-1.00s;animation-duration:1.6s">
 <line x1="268" y1="154" x2="268" y2="252" stroke="url(#cg-brassH)" stroke-width="3"/>
+<g transform="translate(536 0) scale(-1 1)">
 <path d="M251 212 q4 -12 20 -10 q10 0 14 -8 l5 -6 q4 -3 6 2 l-2 7 q-2 6 -8 9 q2 12 -6 16 l2 14 h-4 l-3 -12 h-14 l-2 12 h-4 l0 -14 q-8 -4 -4 -10 Z" fill="url(#cg-horse)" stroke="#6b4a22" stroke-width="1.1"/>
 <path d="M284 189 q-6 2 -6 10" fill="none" stroke="#e7b43c" stroke-width="2.4"/>
 <path d="M262 203 h12 v6 h-12 Z" fill="#e7b43c" stroke="#e7b43c" stroke-width="1"/>
 <path d="M251 212 q-6 -2 -8 6" fill="none" stroke="#e7b43c" stroke-width="2"/>
-</g>
+</g></g>
 <g class="ws-bob" style="animation-delay:-0.00s;animation-duration:1.6s">
 <line x1="326" y1="154" x2="326" y2="252" stroke="url(#cg-brassH)" stroke-width="3"/>
+<g transform="translate(652 0) scale(-1 1)">
 <path d="M309 222 q4 -12 20 -10 q10 0 14 -8 l5 -6 q4 -3 6 2 l-2 7 q-2 6 -8 9 q2 12 -6 16 l2 14 h-4 l-3 -12 h-14 l-2 12 h-4 l0 -14 q-8 -4 -4 -10 Z" fill="url(#cg-horse)" stroke="#6b4a22" stroke-width="1.1"/>
 <path d="M342 199 q-6 2 -6 10" fill="none" stroke="#e7b43c" stroke-width="2.4"/>
 <path d="M320 213 h12 v6 h-12 Z" fill="#c8212b" stroke="#e7b43c" stroke-width="1"/>
 <path d="M309 222 q-6 -2 -8 6" fill="none" stroke="#e7b43c" stroke-width="2"/>
-</g>
+</g></g>
 <g class="ws-bob" style="animation-delay:-0.50s;animation-duration:1.6s">
 <line x1="384" y1="154" x2="384" y2="252" stroke="url(#cg-brassH)" stroke-width="3"/>
+<g transform="translate(768 0) scale(-1 1)">
 <path d="M367 212 q4 -12 20 -10 q10 0 14 -8 l5 -6 q4 -3 6 2 l-2 7 q-2 6 -8 9 q2 12 -6 16 l2 14 h-4 l-3 -12 h-14 l-2 12 h-4 l0 -14 q-8 -4 -4 -10 Z" fill="url(#cg-horse)" stroke="#6b4a22" stroke-width="1.1"/>
 <path d="M400 189 q-6 2 -6 10" fill="none" stroke="#e7b43c" stroke-width="2.4"/>
 <path d="M378 203 h12 v6 h-12 Z" fill="#1f7f86" stroke="#e7b43c" stroke-width="1"/>
 <path d="M367 212 q-6 -2 -8 6" fill="none" stroke="#e7b43c" stroke-width="2"/>
-</g>
+</g></g>
 <g class="ws-bob" style="animation-delay:-1.00s;animation-duration:1.6s">
 <line x1="442" y1="154" x2="442" y2="252" stroke="url(#cg-brassH)" stroke-width="3"/>
+<g transform="translate(884 0) scale(-1 1)">
 <path d="M425 222 q4 -12 20 -10 q10 0 14 -8 l5 -6 q4 -3 6 2 l-2 7 q-2 6 -8 9 q2 12 -6 16 l2 14 h-4 l-3 -12 h-14 l-2 12 h-4 l0 -14 q-8 -4 -4 -10 Z" fill="url(#cg-horse)" stroke="#6b4a22" stroke-width="1.1"/>
 <path d="M458 199 q-6 2 -6 10" fill="none" stroke="#e7b43c" stroke-width="2.4"/>
 <path d="M436 213 h12 v6 h-12 Z" fill="#e7b43c" stroke="#e7b43c" stroke-width="1"/>
 <path d="M425 222 q-6 -2 -8 6" fill="none" stroke="#e7b43c" stroke-width="2"/>
-</g>
+</g></g>
 <g class="ws-bob" style="animation-delay:-0.00s;animation-duration:1.6s">
 <line x1="500" y1="154" x2="500" y2="252" stroke="url(#cg-brassH)" stroke-width="3"/>
+<g transform="translate(1000 0) scale(-1 1)">
 <path d="M483 212 q4 -12 20 -10 q10 0 14 -8 l5 -6 q4 -3 6 2 l-2 7 q-2 6 -8 9 q2 12 -6 16 l2 14 h-4 l-3 -12 h-14 l-2 12 h-4 l0 -14 q-8 -4 -4 -10 Z" fill="url(#cg-horse)" stroke="#6b4a22" stroke-width="1.1"/>
 <path d="M516 189 q-6 2 -6 10" fill="none" stroke="#e7b43c" stroke-width="2.4"/>
 <path d="M494 203 h12 v6 h-12 Z" fill="#c8212b" stroke="#e7b43c" stroke-width="1"/>
 <path d="M483 212 q-6 -2 -8 6" fill="none" stroke="#e7b43c" stroke-width="2"/>
-</g>
+</g></g>
 </g></g>
 <clipPath id="cg-kRoof"><path d="M164 154 Q212 126 268 98 Q324 126 372 154 Z"/></clipPath><g clip-path="url(#cg-kRoof)">
 <path d="M268 98 L160.0 158 L178.0 158 Z" fill="#c8212b"/>
