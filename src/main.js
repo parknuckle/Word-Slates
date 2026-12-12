@@ -9,6 +9,8 @@ import { createDialog } from './ui/dialog.js';
 import * as MY from './game/mystery.js';
 import { createChest } from './ui/chest.js';
 import { createThemeReveal } from './ui/themeReveal.js';
+import { createAudio } from './audio/audio.js';
+import { createPanels } from './ui/panels.js';
 import { renderEntry, renderControls, renderReward, fillReveal, fillComplete } from './ui/mystery.js';
 
 const $ = (id) => document.getElementById(id);
@@ -29,6 +31,8 @@ const mdom = {
   title: $('m-complete-title'), again: $('m-again'),
 };
 const chest = createChest($('chest'));
+const audio = createAudio(); // sounds and music; never blocks the game
+const panels = createPanels(audio);
 const world = createThemeReveal($('chest'));
 const dialog = createDialog($('dialog'));
 
@@ -108,7 +112,7 @@ function openMystery() {
   show('mystery');
 }
 
-function mKey(ch) { if (!mBusy && MY.typeLetter(mystery, ch)) renderMystery(); }
+function mKey(ch) { if (!mBusy && MY.typeLetter(mystery, ch)) { audio.play('click'); renderMystery(); } }
 function mBackspace() { if (!mBusy && MY.backspace(mystery)) renderMystery(); }
 function mClear() { if (!mBusy && MY.clear(mystery)) renderMystery(); }
 
@@ -130,6 +134,7 @@ function mSubmit() {
     return;
   }
   if (r.status === 'wrong') {
+    audio.play('wrong');
     nudge(mdom.entry);
     mBanner(`Not quite! ${s(r.triesLeft, 'try', 'tries')} left`, 'bad');
     renderMystery();
@@ -139,12 +144,14 @@ function mSubmit() {
   renderMystery();
   renderCounters();
   if (r.status === 'missed') {
+    audio.play('wrong');
     mBanner('The theme stays a mystery this time', 'bad', 2200);
     setTimeout(showComplete, 2300);
     return;
   }
   // Correct: open the chest, then reveal the theme and the words.
   mBanner('Correct!', 'good', 1200);
+  audio.play('chest'); // magical flourish timed with the chest opening
   chest.open()
     .then(() => world.rise())
     .then(() => {
@@ -158,6 +165,7 @@ function showComplete() {
   mdom.reveal.hidden = true;
   fillComplete(mdom, state, mystery);
   mdom.complete.hidden = false;
+  audio.play('complete');
 }
 
 /**
@@ -193,7 +201,7 @@ function nextLevel() {
 // ---------- entry ----------
 function onKey(ch) {
   if (view !== 'solve' || ui.busy || dialog.isOpen) return;
-  if (L.typeLetter(state, ch)) renderSolveView();
+  if (L.typeLetter(state, ch)) { audio.play('click'); renderSolveView(); }
 }
 function onBackspace() {
   if (view === 'solve' && !ui.busy && !dialog.isOpen && L.backspace(state)) renderSolveView();
@@ -221,16 +229,19 @@ function onSubmit() {
   setTimeout(() => {
     ui = {};
     if (res.status === 'solved') {
+      audio.play('correct');
       renderSolveView();
       ui.busy = true;
       banner(`Solved!  +${res.points} points  ·  +${res.coins} coins`, 'good');
       setTimeout(() => backToBoard(index), 1500);
     } else if (res.status === 'lost') {
+      audio.play('wrong');
       ui.busy = true;
       renderSolveView();
       banner('Out of guesses. Word lost.', 'bad');
       setTimeout(() => backToBoard(index), 1600);
     } else {
+      audio.play('wrong'); // a real word, just not the answer
       renderSolveView();
       if (res.needsDecision) offerDecision();
     }
@@ -344,8 +355,13 @@ $('m-continue').addEventListener('click', showComplete);
 $('m-again').addEventListener('click', nextLevel);
 renderReward(mdom.reward);
 
+// Menu and Settings buttons on every screen (Solve Mode's menu spot is Back)
+for (const sel of ['.theater .hit.menu', '.hit.m-menu']) document.querySelector(sel)?.addEventListener('click', () => panels.open('menu'));
+for (const sel of ['.theater .hit.settings', '.hit.solve-settings', '.hit.m-settings']) document.querySelector(sel)?.addEventListener('click', () => panels.open('settings'));
+
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (panels.isOpen) { if (e.key === 'Escape') panels.close(); return; }
   if (view === 'mystery') {
     if (/^[a-z]$/i.test(e.key)) mKey(e.key);
     else if (e.key === 'Backspace') mBackspace();

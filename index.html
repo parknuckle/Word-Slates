@@ -128,6 +128,50 @@
       </div>
     </div>
   </div>
+  <!-- ===== Menu, Settings and How to Play (src/ui/panels.js) ===== -->
+  <div id="overlay" class="overlay" hidden>
+    <section id="p-menu" class="panel" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+      <h2 id="pm-title">Menu</h2>
+      <div class="pstack">
+        <button class="pbtn green" data-open="howto">How to Play</button>
+        <button class="pbtn gold" data-open="settings">Settings</button>
+        <button class="pbtn gold" data-close>Back to the game</button>
+      </div>
+    </section>
+
+    <section id="p-settings" class="panel" role="dialog" aria-modal="true" aria-labelledby="ps-title" hidden>
+      <h2 id="ps-title">Settings</h2>
+      <div class="group">
+        <div class="row-set">
+          <span id="lbl-sfx">Sound effects</span>
+          <button id="sw-sfx" class="switch" role="switch" aria-labelledby="lbl-sfx"><span></span></button>
+        </div>
+        <label class="slider"><span>Effects volume</span><input id="vol-sfx" type="range" min="0" max="100" step="1"></label>
+        <button id="test-sfx" class="pbtn small">▶ Test a sound</button>
+      </div>
+      <div class="group">
+        <div class="row-set">
+          <span id="lbl-music">Music</span>
+          <button id="sw-music" class="switch" role="switch" aria-labelledby="lbl-music"><span></span></button>
+        </div>
+        <label class="slider"><span>Music volume</span><input id="vol-music" type="range" min="0" max="100" step="1"></label>
+        <button id="test-music" class="pbtn small">▶ Play the music</button>
+      </div>
+      <p id="audio-note" class="note" aria-live="polite"></p>
+      <div class="pstack">
+        <button class="pbtn green" data-open="howto">How to Play</button>
+        <button class="pbtn gold" data-close>Done</button>
+      </div>
+    </section>
+
+    <section id="p-howto" class="panel howto" role="dialog" aria-modal="true" aria-labelledby="ph-title" hidden>
+      <h2 id="ph-title">How to Play</h2>
+      <ol id="howto-steps" class="steps"></ol>
+      <div class="pstack">
+        <button class="pbtn green" data-back>Got it</button>
+      </div>
+    </section>
+  </div>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>
