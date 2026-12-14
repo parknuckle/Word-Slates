@@ -11,6 +11,7 @@ import { createChest } from './ui/chest.js';
 import { createThemeReveal } from './ui/themeReveal.js';
 import { createAudio } from './audio/audio.js';
 import { createPanels } from './ui/panels.js';
+import * as SAVE from './game/save.js';
 import { renderEntry, renderControls, renderReward, fillReveal, fillComplete } from './ui/mystery.js';
 
 const $ = (id) => document.getElementById(id);
@@ -100,6 +101,16 @@ function backToBoard(flash) {
 }
 
 // ---------- Mystery Bonus ----------
+// ---------- saved progress (this device only; never blocks play) ----------
+const SAVE_KEY = 'wordslates.progress.v1';
+function persist() {
+  if (!state) return;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE.snapshot(level, state, mystery))); } catch { /* storage full or blocked */ }
+}
+function loadSave() {
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch { return null; }
+}
+
 function renderMystery() {
   renderEntry(mdom.entry, mystery);
   renderControls(mdom, mystery, mBusy);
@@ -127,6 +138,7 @@ function mSubmit() {
   if (mBusy) return;
   const r = MY.submit(mystery, state);
   if (!r) return;
+  if (r.status !== 'empty' && r.status !== 'short') persist();
   if (r.status === 'empty') { nudge(mdom.entry); mBanner('Type the theme first', 'bad'); return; }
   if (r.status === 'short') {
     nudge(mdom.entry);
@@ -189,6 +201,7 @@ function startLevel(i, totals = { score: 0, coins: STARTING_COINS }) {
   renderMystery();
   renderMain();
   show('main');
+  persist();
 }
 
 function newGame() { startLevel(0); }
@@ -218,6 +231,7 @@ function onSubmit() {
   const row = w.guesses.length;
   const res = L.submit(state, dict.has);
   if (!res) return;
+  persist();
   if (res.status === 'invalid') {
     nudge(dom.rack);
     banner("That's not a recognized word. Try again!", 'bad');
@@ -276,6 +290,7 @@ function onBonusTap(tier) {
 function buy(tier) {
   const r = L.buyBonus(state, tier);
   if (!r.ok) { if (r.reason === 'funds') notEnough(r.cost); return; }
+  persist();
   renderSolveView();
   pop(document.querySelector('.solve-score .half:last-child'));
 }
@@ -296,6 +311,7 @@ function offerDecision() {
   const tier = w.bonus;
   const giveUp = { label: 'Give up', kind: 'gold', onClick: () => {
     L.giveUp(state);
+    persist();
     const index = state.selected;
     ui = { busy: true };
     renderSolveView();
@@ -417,7 +433,33 @@ async function start() {
   }
   // #level-3 opens Level 3 directly (handy for reviewing content)
   const m = /^#level-(\d+)$/.exec(location.hash);
-  const i = m ? levels.findIndex((lv) => lv.number === Number(m[1])) : 0;
-  startLevel(i < 0 ? 0 : i);
+  if (m) {
+    const i = levels.findIndex((lv) => lv.number === Number(m[1]));
+    startLevel(i < 0 ? 0 : i);
+    return;
+  }
+  resume(loadSave());
 }
+
+/** Pick up where the player left off, or start Level 1. */
+function resume(saved) {
+  const i = saved ? levels.findIndex((lv) => lv.id === saved.levelId) : -1;
+  if (i < 0) { startLevel(0); return; }
+  startLevel(i, SAVE.totalsOf(saved));
+  if (!SAVE.apply(saved, level, state, mystery)) return; // content changed: level starts fresh
+  persist();
+  if (mystery.status !== 'open') {
+    // level already finished: go on to the next one, or show the final card
+    if (levelIndex < levels.length - 1) { nextLevel(); return; }
+    mBusy = true;
+    openMystery();
+    return;
+  }
+  renderMystery();
+  renderMain();
+}
+
+// keep letters typed but not yet submitted when the app is closed or hidden
+addEventListener('pagehide', persist);
+document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
 start();

@@ -57,5 +57,6 @@ docs/                 checkpoint notes
 - [x] Themed-world reveal (Dec 11): the level's miniature world (`reveal.world` in the level data, an SVG in `assets/themes/<theme>/`) rises out of the opened chest, settles and keeps moving; "<THEME> UNLOCKED!" celebration. Circus world drawn by `tools/themes/circus_world.py`
 - [x] Levels 1–6 (Dec 12): Carnival, Pirates, Camping, Magician, Halloween, Breakfast, each with its own miniature world (`tools/themes/<theme>_world.py`, shared helpers in `tools/themes/scene.py`). Next-level button; score and coins carry over; `#level-N` opens a level directly for review
 - [x] Audio, Settings and How to Play (Dec 12): 5 sound effects and looping music; separate on/off and volume for each, with previews, saved on the device; How to Play from the Menu and Settings. The game plays normally if audio is blocked or missing
-- [ ] Final rewards and retry policy, saved progress
+- [x] Saved progress (Dec 13): level, score, coins and in-level progress (guesses, bonus rows, Mystery tries) saved on the device after every move and when the app is closed; reopening resumes there, a finished level resumes on the next one (`src/game/save.js`). `#level-N` links still open a level for review
+- [ ] Final rewards and retry policy
 - [ ] Checkpoint 6: device testing
