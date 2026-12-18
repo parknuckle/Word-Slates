@@ -431,14 +431,18 @@ async function start() {
     const problems = checkLevel(lv, dict.has);
     if (problems.length) console.warn('Level data problems:\n' + problems.join('\n'));
   }
-  // #level-3 opens Level 3 directly (handy for reviewing content)
+  const saved = loadSave();
+  // #level-3 jumps to Level 3 (handy for reviewing content). The tag is then
+  // dropped from the address, so reopening the tab resumes the saved game
+  // instead of restarting the level; a link to the level already in progress
+  // just resumes it.
   const m = /^#level-(\d+)$/.exec(location.hash);
   if (m) {
-    const i = levels.findIndex((lv) => lv.number === Number(m[1]));
-    startLevel(i < 0 ? 0 : i);
-    return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
+    const i = Math.max(0, levels.findIndex((lv) => lv.number === Number(m[1])));
+    if (!(saved && saved.levelId === levels[i].id)) { startLevel(i); return; }
   }
-  resume(loadSave());
+  resume(saved);
 }
 
 /** Pick up where the player left off, or start Level 1. */
