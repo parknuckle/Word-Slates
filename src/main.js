@@ -106,6 +106,15 @@ const SAVE_KEY = 'wordslates.progress.v1';
 function persist() {
   if (!state) return;
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE.snapshot(level, state, mystery))); } catch { /* storage full or blocked */ }
+  keepStorage();
+}
+// Ask the browser to keep this site's saved data rather than clearing it when
+// space runs low (granted silently where supported; harmless elsewhere).
+let storageAsked = false;
+function keepStorage() {
+  if (storageAsked) return;
+  storageAsked = true;
+  try { navigator.storage?.persist?.().catch(() => {}); } catch { /* not supported */ }
 }
 function loadSave() {
   try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch { return null; }
