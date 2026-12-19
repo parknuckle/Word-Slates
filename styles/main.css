@@ -185,8 +185,10 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   transition: opacity .25s, filter .25s;
 }
-.keyboard .krow { display: flex; gap: 16px; }
-.keyboard .tile { width: 82px; height: 68px; font-size: 38px; }
+/* keys fill the panel: 9 x 92 + 8 x 9 = 900 of 925 wide, 3 x 75 + 2 x 5 = 235 of 245 tall */
+.keyboard { gap: 5px; }
+.keyboard .krow { display: flex; gap: 9px; }
+.keyboard .tile { width: 92px; height: 75px; font-size: 44px; }
 .keyboard .tile:active { transform: translateY(2px); }
 .keyboard.off { opacity: .45; filter: saturate(.5); pointer-events: none; }
 
