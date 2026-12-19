@@ -5,7 +5,7 @@ import { letterStates } from '../game/rules.js';
 import { BASE_GUESSES, BONUS_COSTS } from '../data/config.js';
 import { allowedGuesses, guessesLeft } from '../game/level.js';
 
-const KEY_ROWS = ['ABCDEFGHI', 'JKLMNOPQR', 'STUVWXYZ'];
+const KEY_ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']; // phone (QWERTY) order
 // Row bands in the Solve Mode artwork (stage px): top and height.
 const ROWS = [[205, 88], [308, 88], [413, 88], [518, 88], [622, 77], [715, 77]];
 const BOARD_W = 880; // usable width inside the guess board
