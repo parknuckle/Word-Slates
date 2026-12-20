@@ -2,7 +2,7 @@
 
 A layered illustration for the Mystery Bonus reveal. Animated parts carry
 class names the reveal component styles:
-  .ws-spin    rotates around --cx/--cy (the Ferris wheel)
+  .ws-rock    the swinging trapeze
   .ws-upright counter-rotates so gondolas hang level
   .ws-bulb    twinkles (delay set per bulb)
   .ws-wave    flag flutter
@@ -19,7 +19,7 @@ RED, RED_D, CREAM, CREAM_D = '#c8212b', '#8e1219', '#f7ecd2', '#d9c6a0'
 GOLD, GOLD_D, GOLD_L = '#e7b43c', '#a8741c', '#ffe08a'
 TEAL, NAVY = '#1f7f86', '#25335e'
 
-A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="A miniature circus: big top tent, Ferris wheel, ticket booth and carnival lights">')
+A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="A miniature circus: big top tent, a trapeze artist, a lion on a drum, ticket booth and lights">')
 A('''<defs>
   <radialGradient id="ground" cx="50%" cy="30%" r="70%">
     <stop offset="0" stop-color="#e8c27a"/><stop offset=".55" stop-color="#b9873e"/><stop offset="1" stop-color="#6b4317"/>
@@ -85,39 +85,38 @@ for (x0, y0, x1, y1, sag) in ((120, 60, 358, 38, 46), (362, 38, 612, 116, 40)):
     for x, y in pts[2:-1:3]:
         bulb(x, y + 2.5, 2.8)
 
-# ---------------- Ferris wheel ----------------
-CX, CY, R = 120, 152, 92
-# A-frame legs
-A(f'<path d="M{CX-50} 268 L{CX} {CY} L{CX+50} 268" fill="none" stroke="#5a3510" stroke-width="10" stroke-linejoin="round"/>')
-A(f'<path d="M{CX-50} 268 L{CX} {CY} L{CX+50} 268" fill="none" stroke="url(#brass)" stroke-width="6" stroke-linejoin="round"/>')
-A(f'<path d="M{CX-34} 228 H{CX+34}" stroke="url(#brassH)" stroke-width="4"/>')
-A(f'<g class="ws-spin" style="--cx:{CX}px;--cy:{CY}px">')
-A(f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" stroke="#5a3510" stroke-width="8"/>')
-A(f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" stroke="url(#brassH)" stroke-width="4.5"/>')
-A(f'<circle cx="{CX}" cy="{CY}" r="{R-14}" fill="none" stroke="{RED}" stroke-width="3.2"/>')
-for i in range(16):
-    a = 2 * math.pi * i / 16
-    A(f'<line x1="{CX}" y1="{CY}" x2="{CX + R*math.cos(a):.1f}" y2="{CY + R*math.sin(a):.1f}" stroke="#c99a3a" stroke-width="1.8"/>')
-for i in range(16):  # cross bracing between rims
-    a, b = 2*math.pi*i/16, 2*math.pi*(i+1)/16
-    A(f'<line x1="{CX+R*math.cos(a):.1f}" y1="{CY+R*math.sin(a):.1f}" x2="{CX+(R-14)*math.cos(b):.1f}" y2="{CY+(R-14)*math.sin(b):.1f}" stroke="#9c6b22" stroke-width="1.2"/>')
-for i in range(24):
-    a = 2 * math.pi * i / 24
-    bulb(CX + R*math.cos(a), CY + R*math.sin(a), 3.0, delay=(i % 6) * 0.35)
-GCOL = [RED, TEAL, GOLD, NAVY, RED, TEAL, GOLD, NAVY]
-for i in range(8):
-    a = 2 * math.pi * i / 8 + math.pi / 8
-    px, py = CX + R*math.cos(a), CY + R*math.sin(a)
-    c = GCOL[i]
-    # gondola: pivot at its top centre, so it can counter-rotate and hang level
-    A(f'<g class="ws-upright" style="transform-origin:{px:.1f}px {py:.1f}px">'
-      f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px:.1f}" y2="{py+8:.1f}" stroke="#3b2410" stroke-width="1.6"/>'
-      f'<path d="M{px-13:.1f} {py+6:.1f} Q{px:.1f} {py-2:.1f} {px+13:.1f} {py+6:.1f} Z" fill="{GOLD}" stroke="#6b4512" stroke-width="1"/>'
-      f'<path d="M{px-11:.1f} {py+9:.1f} H{px+11:.1f} L{px+9:.1f} {py+24:.1f} Q{px:.1f} {py+28:.1f} {px-9:.1f} {py+24:.1f} Z" fill="{c}" stroke="#2a1608" stroke-width="1.2"/>'
-      f'<path d="M{px-11:.1f} {py+12:.1f} H{px+11:.1f}" stroke="{GOLD_L}" stroke-width="1.6"/></g>')
-A(f'<circle cx="{CX}" cy="{CY}" r="11" fill="url(#brass)" stroke="#5a3510" stroke-width="2"/>')
-A(f'<circle cx="{CX}" cy="{CY}" r="4" fill="{RED}"/>')
+# ---------------- trapeze rig with a swinging acrobat (left) ----------------
+CX = 120
+for x in (CX - 70, CX + 70):
+    A(f'<path d="M{x} 268 L{x} 50" stroke="#5a3510" stroke-width="7"/><path d="M{x} 268 L{x} 50" stroke="url(#brass)" stroke-width="4"/>')
+    bulb(x, 48, 3.2)
+A(f'<path d="M{CX-72} 54 H{CX+72}" stroke="url(#brassH)" stroke-width="5"/>')
+for i in range(7):
+    bulb(CX - 60 + i * 20, 58, 2.6, delay=i * .3)
+A(f'<g class="ws-rock" style="transform-origin:{CX}px 56px;animation-duration:1.8s">')
+A(f'<path d="M{CX-18} 56 L{CX-18} 140 M{CX+18} 56 L{CX+18} 140" stroke="#efe6d2" stroke-width="1.6"/><path d="M{CX-20} 140 H{CX+20}" stroke="url(#brassH)" stroke-width="4" stroke-linecap="round"/>')
+# acrobat hanging by the knees, arms down
+A(f'<path d="M{CX-8} 140 q8 -10 16 0" fill="none" stroke="{TEAL}" stroke-width="6" stroke-linecap="round"/>'
+  f'<path d="M{CX} 142 L{CX} 172" stroke="{RED}" stroke-width="10" stroke-linecap="round"/>'
+  f'<path d="M{CX-3} 172 L{CX-10} 194 M{CX+3} 172 L{CX+10} 194" stroke="#f4c8a0" stroke-width="3.4" stroke-linecap="round"/>'
+  f'<circle cx="{CX}" cy="180" r="8" fill="#f4c8a0"/><path d="M{CX-8} 184 q8 8 16 0" fill="#5a2a10"/>'
+  f'<path d="M{CX-6} 150 h12 M{CX-6} 160 h12" stroke="{GOLD_L}" stroke-width="1.6"/>')
 A('</g>')
+# safety net
+A(f'<path d="M{CX-66} 236 Q{CX} 250 {CX+66} 236" fill="none" stroke="#efe6d2" stroke-width="1.4"/>')
+for k in range(1, 9):
+    x = CX - 66 + k * 14.6
+    A(f'<path d="M{x:.0f} 230 l-6 10 M{x:.0f} 230 l6 10" stroke="#efe6d2" stroke-width=".7" opacity=".7"/>')
+# lion on a striped drum (front of the rig)
+A(f'<path d="M{CX-30} 268 V236 H{CX+30} V268 Z" fill="{RED}" stroke="#5a0a10" stroke-width="1.2"/>'
+  f'<path d="M{CX-30} 236 L{CX-10} 268 M{CX-10} 236 L{CX+10} 268 M{CX+10} 236 L{CX+30} 268" stroke="{GOLD_L}" stroke-width="4"/>'
+  f'<ellipse cx="{CX}" cy="236" rx="30" ry="6" fill="{GOLD}" stroke="#6b4512"/>')
+A(f'<g class="ws-bob" style="animation-duration:2s">'
+  f'<ellipse cx="{CX+4}" cy="222" rx="22" ry="13" fill="#e8a83a" stroke="#8a5a14"/>'
+  f'<circle cx="{CX-16}" cy="206" r="17" fill="#a85a14"/><circle cx="{CX-16}" cy="208" r="11" fill="#f0b84a"/>'
+  f'<circle cx="{CX-20}" cy="205" r="1.6" fill="#2a1608"/><circle cx="{CX-12}" cy="205" r="1.6" fill="#2a1608"/><path d="M{CX-19} 212 q3 3 6 0" fill="none" stroke="#2a1608" stroke-width="1.2"/>'
+  f'<path d="M{CX+24} 220 q16 -6 12 -20" fill="none" stroke="#e8a83a" stroke-width="3"/><circle cx="{CX+36}" cy="199" r="4" fill="#a85a14"/>'
+  f'<path d="M{CX-10} 232 v6 M{CX+16} 232 v6" stroke="#e8a83a" stroke-width="5" stroke-linecap="round"/></g>')
 
 # ---------------- small tent (right, behind the booth) ----------------
 TX = 600

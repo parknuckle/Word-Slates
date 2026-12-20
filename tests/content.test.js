@@ -33,7 +33,7 @@ const EXPECTED = [
 ];
 
 test('levels 1-6 match the content sheet, in order', () => {
-  assert.equal(levels.length, 6);
+  assert.ok(levels.length >= 6);
   EXPECTED.forEach(([cat, mystery, words], i) => {
     const lv = levels[i];
     assert.equal(lv.number, i + 1);
@@ -42,6 +42,13 @@ test('levels 1-6 match the content sheet, in order', () => {
     assert.deepEqual(lv.words.map((w) => w.answer), words, cat);
     assert.equal(lv.reveal.title, `${mystery} UNLOCKED!`);
   });
+});
+
+test('16 levels, numbered in order, each with a different mystery', () => {
+  assert.equal(levels.length, 16);
+  levels.forEach((lv, i) => assert.equal(lv.number, i + 1, lv.id));
+  assert.equal(new Set(levels.map((lv) => lv.mystery)).size, levels.length);
+  assert.equal(new Set(levels.map((lv) => lv.id)).size, levels.length);
 });
 
 test('every level follows the word rules (5 answers of 5-7 letters, order, points)', () => {
