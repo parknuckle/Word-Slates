@@ -1,5 +1,4 @@
-// A new release installs alongside the working copy. Let the browser switch
-// workers only after the last old window closes, so levels and code stay paired.
+// Install the complete release before switching the offline cache.
 importScripts('./offline-files.js');
 const prefix = 'wordslates:' + self.registration.scope + ':';
 const name = prefix + self.release;
@@ -7,8 +6,15 @@ const urls = self.files.map(file => new URL(file, self.registration.scope).href)
 const paths = new Set(urls);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(name).then(cache =>
-    cache.addAll(urls.map(url => new Request(url, { cache: 'reload' })))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(name);
+    await cache.addAll(urls.map(url => new Request(url, { cache: 'reload' })));
+    // One-time migration for builds without the update button. Existing
+    // screens stay open, but the next launch can use the new menu.
+    const legacy = ['ad41a9dd8380452a', '336e3cc5fb182e3d', 'fcd9c581935246a3'];
+    const keys = await caches.keys();
+    if (legacy.some(id => keys.includes(prefix + id))) await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
@@ -39,6 +45,10 @@ self.addEventListener('fetch', event => {
 
 // Check the actual cache, including after storage pressure or a failed repair.
 self.addEventListener('message', event => {
+  if (event.data === 'apply-update') {
+    event.waitUntil(self.skipWaiting());
+    return;
+  }
   if (event.data !== 'check-offline') return;
   event.waitUntil((async () => {
     const cache = await caches.open(name);

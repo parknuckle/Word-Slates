@@ -70,4 +70,4 @@ Open the HTTPS game URL in Safari, choose Share → Add to Home Screen and keep 
 
 To move a save, choose Menu → Transfer progress → Copy progress in the original game. In the installed app, choose Menu → Transfer progress → Restore from clipboard, allow paste and confirm the level. Keep the copied text in Notes for an independent backup. This is a manual transfer, with no account or background sync.
 
-After changing runtime files, run `node tools/offline.mjs` and commit the generated `offline-files.js`. Run `npm test` to check freshness. The service worker downloads the whole release before switching versions. To apply a pending update, close all Wordslates tabs and app windows and reopen the game.
+After changing runtime files, run `node tools/offline.mjs` and commit the generated `offline-files.js`. Run `npm test` to check freshness. The service worker downloads the whole release before switching versions. Choose Menu → Check for Updates to save and reload a pending update. Other open windows stay open. Closing all game windows and reopening also applies pending updates.

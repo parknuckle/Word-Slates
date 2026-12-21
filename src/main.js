@@ -1,3 +1,4 @@
+import { enableUpdates } from './offline.js';
 import * as L from './game/level.js';
 import { STARTING_COINS } from './data/config.js';
 import { normaliseLevel, checkLevel } from './game/levelData.js';
@@ -122,6 +123,7 @@ function persist() {
     $('save-alert').hidden = false;
   }
   keepStorage();
+  return $('save-alert').hidden;
 }
 // Ask the browser to keep this site's saved data rather than clearing it when
 // space runs low (granted silently where supported; harmless elsewhere).
@@ -530,3 +532,4 @@ $('restore-game').onclick = async () => {
     transferResult.textContent = 'Could not restore. Copy a valid game, allow paste and try again.';
   }
 };
+enableUpdates(persist);
