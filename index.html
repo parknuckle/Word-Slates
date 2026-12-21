@@ -47,7 +47,13 @@
   <!-- ===== Solve Mode: one word, its six guess rows, entry and controls ===== -->
   <div id="solve-view" class="view" aria-hidden="true">
     <div id="solve-stage" class="stage solve-stage">
-      <img class="solve-bg" src="assets/img/solve-bg.webp" alt="" draggable="false">
+      <div class="solve-bg" aria-hidden="true">
+        <div class="solve-header"></div>
+        <div class="solve-board"></div>
+        <div class="solve-shelf"></div>
+        <div class="solve-keys"></div>
+        <div class="solve-footer"></div>
+      </div>
       <button id="btn-back-board" class="hit back" aria-label="Back to the board">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M24 9 L13 20 L24 31" fill="none" stroke="#f7c552" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>

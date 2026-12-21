@@ -151,14 +151,28 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
 
 /* =================== SOLVE MODE =================== */
 .solve-stage { width: 1024px; height: 1536px; }
-.solve-bg { position: absolute; inset: 0; width: 1024px; height: 1536px; pointer-events: none; }
+/* Artwork boundaries in solve-bg.webp: 0, 192, 808, 976, 1232, 1536.
+   Stretch only the wood behind the rows, rack and keyboard. */
+.solve-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.solve-bg > div {
+  background: url('../assets/img/solve-bg.webp') center calc(var(--offset) * var(--stretch, 1))
+              / 100% calc(1536px * var(--stretch, 1)) no-repeat;
+}
+.solve-header { height: 192px; --offset: 0px; }
+.solve-board { height: calc(616px * var(--board-scale)); --offset: -192px; --stretch: var(--board-scale); }
+.solve-shelf { height: calc(168px * var(--rack-scale)); --offset: -808px; --stretch: var(--rack-scale); }
+.solve-keys { height: calc(256px * var(--key-scale)); --offset: -976px; --stretch: var(--key-scale); }
+.solve-footer { height: 304px; --offset: -1232px; }
 .hit.back { left: 52px; top: 26px; width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; }
 .hit.back svg { width: 50px; height: 50px; filter: drop-shadow(0 2px 1px rgba(0,0,0,.6)); }
 .hit.solve-settings { left: 889px; top: 26px; width: 88px; height: 88px; }
 
-.guess-rows { position: absolute; left: 60px; width: 904px; top: 0; height: 800px; pointer-events: none; }
+.guess-rows { position: absolute; left: 60px; width: 904px; top: 192px; height: calc(616px * var(--board-scale)); pointer-events: none; }
 .grow.locked { pointer-events: auto; }
-.grow { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; }
+.grow {
+  --size: min(var(--board-scale), var(--max-scale), 1.42);
+  transform: translate(-50%, -50%) scale(var(--size));
+  position: absolute; left: 50%; width: calc(100% / var(--size)); display: flex; align-items: center; justify-content: center; }
 .grow .tile { width: var(--tw); height: var(--th); font-size: calc(var(--th) * .58); }
 .grow.next .tile { filter: drop-shadow(0 0 7px rgba(255, 205, 80, .75)); }
 .grow.locked { cursor: pointer; }
@@ -172,7 +186,8 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
 .coin-pill:active { transform: translate(-50%, -50%) scale(.96); }
 
 .solve-rack {
-  position: absolute; left: 192px; width: 640px; top: 850px; height: 90px;
+  position: absolute; left: 192px; width: 640px; top: calc(192px + 616px * var(--board-scale) + 87px * var(--rack-scale)); height: 90px;
+  transform: translateY(-50%) scale(min(1.32, var(--rack-scale)));
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
 .solve-rack .tile { width: var(--rw, 88px); height: 84px; font-size: 50px; }
@@ -185,6 +200,12 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   transition: opacity .25s, filter .25s;
 }
+.solve-stage .keyboard {
+  top: auto; bottom: calc(304px + 7px * var(--key-scale));
+  height: calc(245px * var(--key-scale));
+}
+.solve-stage .keyboard .tile { height: calc(75px * var(--key-scale)); }
+.solve-stage .keyboard { gap: calc(5px * var(--key-scale)); }
 /* QWERTY keys fill the panel: 10 x 83 + 9 x 7 = 893 of 925 wide, 3 x 75 + 2 x 5 = 235 of 245 tall */
 .keyboard { gap: 5px; }
 .keyboard .krow { display: flex; gap: 7px; }
@@ -201,18 +222,18 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
   background-image: url('../assets/img/solve-btn-submit.png'); color: #fff7dc;
   text-shadow: 0 2px 0 #0b3d0d, 0 0 3px #0b3d0d, 0 3px 4px rgba(0,0,0,.5);
 }
-.sbtn.clear { left: 48px; top: 1238px; width: 262px; height: 102px; }
-.sbtn.submit { left: 319px; top: 1234px; width: 385px; height: 112px; font-size: 54px; }
-.sbtn.bksp { left: 714px; top: 1238px; width: 265px; height: 102px; font-size: 34px; gap: 10px; }
+.sbtn.clear { left: 48px; bottom: 196px; width: 262px; height: 102px; }
+.sbtn.submit { left: 319px; bottom: 190px; width: 385px; height: 112px; font-size: 54px; }
+.sbtn.bksp { left: 714px; bottom: 196px; width: 265px; height: 102px; font-size: 34px; gap: 10px; }
 .sbtn.bksp { background-image: url('../assets/img/solve-btn-back.png'); }
 .sbtn .x { font-size: 40px; }
 .sbtn svg { width: 36px; height: 28px; }
 .sbtn:active { transform: translateY(2px); filter: brightness(.95); }
 .sbtn:disabled { filter: saturate(.6) brightness(.82); cursor: default; }
-.solve-score { left: 24px; top: 1390px; width: 976px; height: 120px; font-size: 40px; }
+.solve-score { left: 24px; bottom: 26px; width: 976px; height: 120px; font-size: 40px; }
 
 .banner {
-  position: absolute; left: 50%; top: 470px; transform: translate(-50%, -50%) scale(.9);
+  position: absolute; left: 50%; top: calc(192px + 278px * var(--board-scale)); transform: translate(-50%, -50%) scale(.9);
   padding: 26px 46px; border-radius: 60px; width: max-content; max-width: 960px; text-align: center; line-height: 1.3;
   background: rgba(24, 10, 4, .94); box-shadow: 0 0 0 4px #d39a3a, 0 0 0 8px #4a2410, 0 10px 30px rgba(0,0,0,.7);
   color: var(--cream-text); font-size: 40px; text-shadow: 0 2px 2px #000;

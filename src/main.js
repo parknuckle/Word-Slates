@@ -441,7 +441,18 @@ fitStage($('main-stage'), {
   },
 });
 
-fitStage($('solve-stage'), { w: 1024, h: 1536 });
+// Keep the header and score artwork at their original aspect ratio. Share
+// extra height between the six guess rows, the rack and the keyboard.
+fitStage($('solve-stage'), {
+  w: 1024, h: 1536, flexible: true,
+  onFit(height) {
+    const style = $('solve-stage').style;
+    const extra = Math.max(0, height - 1536);
+    style.setProperty('--board-scale', 1 + extra * .59 / 616);
+    style.setProperty('--rack-scale', 1 + extra * .12 / 168);
+    style.setProperty('--key-scale', 1 + extra * .29 / 256);
+  },
+});
 fitStage($('mystery-stage'), { w: 1086, h: 1778 });
 
 async function start() {

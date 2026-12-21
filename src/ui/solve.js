@@ -43,7 +43,8 @@ export function renderSolve(dom, state, onBonusTap, ui = {}) {
     const locked = bonusTier >= 0 && w.bonus <= bonusTier;
     const g = w.guesses[r];
     row.className = 'grow' + (locked ? ' locked' : '') + (r === w.guesses.length && !locked && w.status === 'open' ? ' next' : '');
-    row.style.top = `${top}px`;
+    row.style.top = `${100 * (top + h / 2 - 192) / 616}%`;
+    row.style.setProperty('--max-scale', BOARD_W / (n * tw + (n - 1) * gap));
     row.style.height = `${h}px`;
     row.style.setProperty('--tw', `${tw}px`);
     row.style.setProperty('--th', `${Math.min(h, tw * 0.93)}px`);
