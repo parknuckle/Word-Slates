@@ -59,5 +59,6 @@ docs/                 checkpoint notes
 - [x] Audio, Settings and How to Play (Dec 12): 5 sound effects and looping music; separate on/off and volume for each, with previews, saved on the device; How to Play from the Menu and Settings. The game plays normally if audio is blocked or missing
 - [x] Saved progress (Dec 13): level, score, coins and in-level progress (guesses, bonus rows, Mystery tries) saved on the device after every move and when the app is closed; reopening resumes there, a finished level resumes on the next one (`src/game/save.js`). `#level-N` links jump to a level once, then drop the tag from the address so reopening resumes; a link to the level in progress resumes it
 - [x] Levels 7-16 (Dec 20, draft): Beach, Christmas, Space, Farm, Jungle, Winter, Garden, Birthday, Castle, Circus, each with its own miniature world (`tools/themes/<theme>_world.py`); the Circus world now has a trapeze and lion instead of a Ferris wheel
+- [x] Levels 17-26 (draft) add Bakery, Desert, Music, Airport, Fishing, Library, Volcano, Cinema, Bowling and Railway. Regenerate their miniature worlds with `python tools/themes/worlds_17_26.py`.
 - [ ] Final rewards and retry policy
 - [ ] Checkpoint 6: device testing

@@ -848,6 +848,536 @@
     "world": "assets/themes/circus/world.svg",
     "title": "CIRCUS UNLOCKED!"
    }
+  },
+  {
+   "id": "bakery-1",
+   "number": 17,
+   "mystery": "BAKERY",
+   "category": "Bakery",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "TRAYS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "cooling rack companions"
+    },
+    {
+     "answer": "FLOUR",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "powder on the counter"
+    },
+    {
+     "answer": "KNEAD",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 4,
+     "association": 3,
+     "note": "work by hand"
+    },
+    {
+     "answer": "YEAST",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 4,
+     "note": "helps dough rise"
+    },
+    {
+     "answer": "BREAD",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "fresh loaves"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/bakery/world.svg",
+    "title": "BAKERY UNLOCKED!"
+   }
+  },
+  {
+   "id": "desert-1",
+   "number": 18,
+   "mystery": "DESERT",
+   "category": "Desert",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "SHADE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "welcome relief"
+    },
+    {
+     "answer": "THIRST",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 2,
+     "note": "need for water"
+    },
+    {
+     "answer": "DUNES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "windblown hills"
+    },
+    {
+     "answer": "CAMEL",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 4,
+     "note": "caravan animal"
+    },
+    {
+     "answer": "OASIS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "water among the sands"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/desert/world.svg",
+    "title": "DESERT UNLOCKED!"
+   }
+  },
+  {
+   "id": "music-1",
+   "number": 19,
+   "mystery": "MUSIC",
+   "category": "Music",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "STAND",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "holds the score"
+    },
+    {
+     "answer": "SCALE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "ascending steps"
+    },
+    {
+     "answer": "NOTES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "marks on a staff"
+    },
+    {
+     "answer": "RHYTHM",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 4,
+     "association": 4,
+     "note": "pattern of beats"
+    },
+    {
+     "answer": "MELODY",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 5,
+     "note": "tune you hum"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/music/world.svg",
+    "title": "MUSIC UNLOCKED!"
+   }
+  },
+  {
+   "id": "airport-1",
+   "number": 20,
+   "mystery": "AIRPORT",
+   "category": "Airport",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "DELAY",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "late departure"
+    },
+    {
+     "answer": "GATES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "boarding areas"
+    },
+    {
+     "answer": "PILOT",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "in the cockpit"
+    },
+    {
+     "answer": "RUNWAY",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 4,
+     "note": "takeoff strip"
+    },
+    {
+     "answer": "FLIGHTS",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 5,
+     "note": "scheduled departures"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/airport/world.svg",
+    "title": "AIRPORT UNLOCKED!"
+   }
+  },
+  {
+   "id": "fishing-1",
+   "number": 21,
+   "mystery": "FISHING",
+   "category": "Fishing",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "BOOTS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "worn for wading"
+    },
+    {
+     "answer": "LURES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 4,
+     "association": 2,
+     "note": "artificial bait"
+    },
+    {
+     "answer": "REELS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "wind in the line"
+    },
+    {
+     "answer": "HOOKS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 4,
+     "note": "hold the bait"
+    },
+    {
+     "answer": "TROUT",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "stream catch"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/fishing/world.svg",
+    "title": "FISHING UNLOCKED!"
+   }
+  },
+  {
+   "id": "library-1",
+   "number": 22,
+   "mystery": "LIBRARY",
+   "category": "Library",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "QUIET",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "reading room rule"
+    },
+    {
+     "answer": "CARDS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "needed to borrow"
+    },
+    {
+     "answer": "SHELF",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "storage row"
+    },
+    {
+     "answer": "BORROW",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 4,
+     "note": "take home temporarily"
+    },
+    {
+     "answer": "BOOKS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "volumes to check out"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/library/world.svg",
+    "title": "LIBRARY UNLOCKED!"
+   }
+  },
+  {
+   "id": "volcano-1",
+   "number": 23,
+   "mystery": "VOLCANO",
+   "category": "Volcano",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "ISLAND",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 1,
+     "note": "can form at sea"
+    },
+    {
+     "answer": "SMOKE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "dark plume"
+    },
+    {
+     "answer": "MOLTEN",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 4,
+     "association": 3,
+     "note": "liquid rock"
+    },
+    {
+     "answer": "CRATER",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 4,
+     "note": "summit hollow"
+    },
+    {
+     "answer": "ERUPT",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "send up lava"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/volcano/world.svg",
+    "title": "VOLCANO UNLOCKED!"
+   }
+  },
+  {
+   "id": "cinema-1",
+   "number": 24,
+   "mystery": "CINEMA",
+   "category": "Cinema",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "SEATS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "arranged in rows"
+    },
+    {
+     "answer": "LIGHTS",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 2,
+     "note": "dim before the show"
+    },
+    {
+     "answer": "SCREEN",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 3,
+     "note": "projection surface"
+    },
+    {
+     "answer": "POPCORN",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 4,
+     "note": "buttered snack"
+    },
+    {
+     "answer": "MOVIES",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 5,
+     "note": "featured attractions"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/cinema/world.svg",
+    "title": "CINEMA UNLOCKED!"
+   }
+  },
+  {
+   "id": "bowling-1",
+   "number": 25,
+   "mystery": "BOWLING",
+   "category": "Bowling",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "SHOES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "often rented"
+    },
+    {
+     "answer": "LANES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "parallel paths"
+    },
+    {
+     "answer": "SPARE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "second chance success"
+    },
+    {
+     "answer": "GUTTER",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 4,
+     "association": 4,
+     "note": "channel along the side"
+    },
+    {
+     "answer": "STRIKE",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 5,
+     "note": "all ten at once"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/bowling/world.svg",
+    "title": "BOWLING UNLOCKED!"
+   }
+  },
+  {
+   "id": "railway-1",
+   "number": 26,
+   "mystery": "RAILWAY",
+   "category": "Railway",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "STEAM",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "old engine power"
+    },
+    {
+     "answer": "TUNNEL",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 2,
+     "note": "through a mountain"
+    },
+    {
+     "answer": "TRACKS",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 3,
+     "note": "parallel steel lines"
+    },
+    {
+     "answer": "STATION",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 4,
+     "note": "passenger stop"
+    },
+    {
+     "answer": "TRAIN",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "linked cars"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/railway/world.svg",
+    "title": "RAILWAY UNLOCKED!"
+   }
   }
  ]
 }

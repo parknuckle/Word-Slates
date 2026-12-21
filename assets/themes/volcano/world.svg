@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" role="img" aria-label="Volcano miniature">
+<defs>
+  <linearGradient id="volcano-round" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="volcano-roof" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+  <linearGradient id="volcano-brass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#e2a83a"/><stop offset="1" stop-color="#8a5a14"/></linearGradient>
+  <linearGradient id="volcano-brassH" x1="0" x2="1"><stop offset="0" stop-color="#8a5a14"/><stop offset=".5" stop-color="#ffe29a"/><stop offset="1" stop-color="#8a5a14"/></linearGradient>
+  <radialGradient id="volcano-glow" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#ffb43a"/><stop offset="1" stop-color="#5a1a08"/></radialGradient>
+  <radialGradient id="volcano-bulb" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fffdf0"/><stop offset=".45" stop-color="#ffe27a"/><stop offset="1" stop-color="#e08a12"/></radialGradient>
+  <radialGradient id="volcano-halo" r="50%"><stop offset="0" stop-color="#ffd76a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
+  <radialGradient id="volcano-fire" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#fff6c0"/><stop offset=".4" stop-color="#ffb52e"/><stop offset=".8" stop-color="#e2461a"/><stop offset="1" stop-color="#a0200c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="volcano-wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a5a26"/><stop offset="1" stop-color="#5a2e10"/></linearGradient>
+  <filter id="volcano-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="volcano-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<defs><radialGradient id="volcano-ground" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#8e1219"/><stop offset="1" stop-color="#382039"/></radialGradient></defs>
+<ellipse cx="340" cy="300" rx="336" ry="62" fill="#3a1f0a"/>
+<ellipse cx="340" cy="294" rx="330" ry="58" fill="url(#volcano-ground)"/>
+<ellipse cx="340" cy="256" rx="245" ry="9" fill="#000" opacity="0.28" filter="url(#volcano-soft)"/>
+<ellipse cx="359" cy="77" rx="27" ry="21.6" fill="#706076"/>
+<ellipse cx="380" cy="55" rx="37" ry="29.6" fill="#706076"/>
+<ellipse cx="426" cy="43" rx="34" ry="27.200000000000003" fill="#706076"/>
+<ellipse cx="468" cy="45" rx="21" ry="16.8" fill="#706076"/>
+<path d="M60 267 L184 154 L214 167 L290 94 H390 L467 178 L501 150 L630 269Z" fill="#673947" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 267 L290 94 L181 260 L336 98 L285 265Z" fill="#a15542" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 94 H390 L493 242 L397 157 L421 230 L357 142 L308 259 L321 150 L184 237Z" fill="#f48238" stroke="#c8212b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M297 99 H385 L440 178 L369 127 L371 147 L340 125 L319 171 L317 132 L265 164Z" fill="#ffe08a" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="ws-flicker" style="transform-origin:292.0px 100.0px;animation-delay:-13.90s"><ellipse cx="292" cy="88.0" rx="26.4" ry="24.0" fill="#ffb43a" opacity=".35" filter="url(#volcano-blur)"/><path d="M278.8 100 q-3 -16.8 7.2 -28.8 q0 9.6 6.0 12.0 q3.6 -12.0 9.6 -19.2 q7.2 16.8 3.6 36.0 Z" fill="url(#volcano-fire)"/><path d="M286.0 100 q0 -9.6 6.0 -16.8 q6.0 9.6 3.6 16.8 Z" fill="#fff4b0"/></g>
+<g class="ws-flicker" style="transform-origin:308.0px 100.0px;animation-delay:-14.67s"><ellipse cx="308" cy="88.0" rx="26.4" ry="24.0" fill="#ffb43a" opacity=".35" filter="url(#volcano-blur)"/><path d="M294.8 100 q-3 -16.8 7.2 -28.8 q0 9.6 6.0 12.0 q3.6 -12.0 9.6 -19.2 q7.2 16.8 3.6 36.0 Z" fill="url(#volcano-fire)"/><path d="M302.0 100 q0 -9.6 6.0 -16.8 q6.0 9.6 3.6 16.8 Z" fill="#fff4b0"/></g>
+<g class="ws-flicker" style="transform-origin:324.0px 100.0px;animation-delay:-15.43s"><ellipse cx="324" cy="88.0" rx="26.4" ry="24.0" fill="#ffb43a" opacity=".35" filter="url(#volcano-blur)"/><path d="M310.8 100 q-3 -16.8 7.2 -28.8 q0 9.6 6.0 12.0 q3.6 -12.0 9.6 -19.2 q7.2 16.8 3.6 36.0 Z" fill="url(#volcano-fire)"/><path d="M318.0 100 q0 -9.6 6.0 -16.8 q6.0 9.6 3.6 16.8 Z" fill="#fff4b0"/></g>
+<g class="ws-flicker" style="transform-origin:340.0px 100.0px;animation-delay:-16.19s"><ellipse cx="340" cy="80.0" rx="44.0" ry="40.0" fill="#ffb43a" opacity=".35" filter="url(#volcano-blur)"/><path d="M318.0 100 q-3 -28.0 12.0 -48.0 q0 16.0 10.0 20.0 q6.0 -20.0 16.0 -32.0 q12.0 28.0 6.0 60.0 Z" fill="url(#volcano-fire)"/><path d="M330.0 100 q0 -16.0 10.0 -28.0 q10.0 16.0 6.0 28.0 Z" fill="#fff4b0"/></g>
+<g class="ws-flicker" style="transform-origin:356.0px 100.0px;animation-delay:-16.95s"><ellipse cx="356" cy="88.0" rx="26.4" ry="24.0" fill="#ffb43a" opacity=".35" filter="url(#volcano-blur)"/><path d="M342.8 100 q-3 -16.8 7.2 -28.8 q0 9.6 6.0 12.0 q3.6 -12.0 9.6 -19.2 q7.2 16.8 3.6 36.0 Z" fill="url(#volcano-fire)"/><path d="M350.0 100 q0 -9.6 6.0 -16.8 q6.0 9.6 3.6 16.8 Z" fill="#fff4b0"/></g>
+<g class="ws-flicker" style="transform-origin:372.0px 100.0px;animation-delay:-17.71s"><ellipse cx="372" cy="88.0" rx="26.4" ry="24.0" fill="#ffb43a" opacity=".35" filter="url(#volcano-blur)"/><path d="M358.8 100 q-3 -16.8 7.2 -28.8 q0 9.6 6.0 12.0 q3.6 -12.0 9.6 -19.2 q7.2 16.8 3.6 36.0 Z" fill="url(#volcano-fire)"/><path d="M366.0 100 q0 -9.6 6.0 -16.8 q6.0 9.6 3.6 16.8 Z" fill="#fff4b0"/></g>
+<g class="ws-flicker" style="transform-origin:388.0px 100.0px;animation-delay:-18.48s"><ellipse cx="388" cy="88.0" rx="26.4" ry="24.0" fill="#ffb43a" opacity=".35" filter="url(#volcano-blur)"/><path d="M374.8 100 q-3 -16.8 7.2 -28.8 q0 9.6 6.0 12.0 q3.6 -12.0 9.6 -19.2 q7.2 16.8 3.6 36.0 Z" fill="url(#volcano-fire)"/><path d="M382.0 100 q0 -9.6 6.0 -16.8 q6.0 9.6 3.6 16.8 Z" fill="#fff4b0"/></g>
+<g class="ws-bulb" style="--on:0.36s;--tw:1.88s"><circle cx="189.0" cy="52.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="189.0" cy="52.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.40s;--tw:3.63s"><circle cx="216.0" cy="83.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="216.0" cy="83.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.44s;--tw:3.48s"><circle cx="243.0" cy="50.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="243.0" cy="50.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.49s;--tw:2.30s"><circle cx="270.0" cy="81.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="270.0" cy="81.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.53s;--tw:2.92s"><circle cx="297.0" cy="48.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="297.0" cy="48.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.57s;--tw:2.85s"><circle cx="324.0" cy="79.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="324.0" cy="79.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.62s;--tw:3.38s"><circle cx="351.0" cy="46.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="351.0" cy="46.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.66s;--tw:3.75s"><circle cx="378.0" cy="77.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="378.0" cy="77.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.71s;--tw:2.13s"><circle cx="405.0" cy="44.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="405.0" cy="44.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.75s;--tw:2.02s"><circle cx="432.0" cy="75.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="432.0" cy="75.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.79s;--tw:4.00s"><circle cx="459.0" cy="42.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="459.0" cy="42.0" r="5.0" fill="#f48238"/></g>
+<g class="ws-bulb" style="--on:0.84s;--tw:3.07s"><circle cx="486.0" cy="73.0" r="13.0" fill="url(#volcano-halo)"/><circle cx="486.0" cy="73.0" r="5.0" fill="#f48238"/></g>
+<rect x="67" y="279.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.16s;--tw:3.19s"><circle cx="70.0" cy="277.0" r="7.8" fill="url(#volcano-halo)"/><circle cx="70.0" cy="277.0" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="112" y="281.6" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.24s;--tw:1.44s"><circle cx="115.0" cy="279.6" r="7.8" fill="url(#volcano-halo)"/><circle cx="115.0" cy="279.6" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="157" y="284.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.31s;--tw:2.58s"><circle cx="160.0" cy="282.0" r="7.8" fill="url(#volcano-halo)"/><circle cx="160.0" cy="282.0" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="202" y="286.1" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.38s;--tw:3.31s"><circle cx="205.0" cy="284.1" r="7.8" fill="url(#volcano-halo)"/><circle cx="205.0" cy="284.1" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="247" y="287.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.45s;--tw:2.20s"><circle cx="250.0" cy="285.7" r="7.8" fill="url(#volcano-halo)"/><circle cx="250.0" cy="285.7" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="292" y="288.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.53s;--tw:4.00s"><circle cx="295.0" cy="286.7" r="7.8" fill="url(#volcano-halo)"/><circle cx="295.0" cy="286.7" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="337" y="289.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.60s;--tw:3.96s"><circle cx="340.0" cy="287.0" r="7.8" fill="url(#volcano-halo)"/><circle cx="340.0" cy="287.0" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="382" y="288.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.67s;--tw:1.95s"><circle cx="385.0" cy="286.7" r="7.8" fill="url(#volcano-halo)"/><circle cx="385.0" cy="286.7" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="427" y="287.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.75s;--tw:2.01s"><circle cx="430.0" cy="285.7" r="7.8" fill="url(#volcano-halo)"/><circle cx="430.0" cy="285.7" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="472" y="286.1" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.82s;--tw:3.32s"><circle cx="475.0" cy="284.1" r="7.8" fill="url(#volcano-halo)"/><circle cx="475.0" cy="284.1" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="517" y="284.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.89s;--tw:4.35s"><circle cx="520.0" cy="282.0" r="7.8" fill="url(#volcano-halo)"/><circle cx="520.0" cy="282.0" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="562" y="281.6" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.96s;--tw:3.08s"><circle cx="565.0" cy="279.6" r="7.8" fill="url(#volcano-halo)"/><circle cx="565.0" cy="279.6" r="3.0" fill="url(#volcano-bulb)"/></g>
+<rect x="607" y="279.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:1.04s;--tw:2.76s"><circle cx="610.0" cy="277.0" r="7.8" fill="url(#volcano-halo)"/><circle cx="610.0" cy="277.0" r="3.0" fill="url(#volcano-bulb)"/></g>
+</svg>
