@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" role="img" aria-label="Robots miniature">
+<defs>
+  <linearGradient id="robots-round" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="robots-roof" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+  <linearGradient id="robots-brass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#e2a83a"/><stop offset="1" stop-color="#8a5a14"/></linearGradient>
+  <linearGradient id="robots-brassH" x1="0" x2="1"><stop offset="0" stop-color="#8a5a14"/><stop offset=".5" stop-color="#ffe29a"/><stop offset="1" stop-color="#8a5a14"/></linearGradient>
+  <radialGradient id="robots-glow" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#ffb43a"/><stop offset="1" stop-color="#5a1a08"/></radialGradient>
+  <radialGradient id="robots-bulb" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fffdf0"/><stop offset=".45" stop-color="#ffe27a"/><stop offset="1" stop-color="#e08a12"/></radialGradient>
+  <radialGradient id="robots-halo" r="50%"><stop offset="0" stop-color="#ffd76a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
+  <radialGradient id="robots-fire" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#fff6c0"/><stop offset=".4" stop-color="#ffb52e"/><stop offset=".8" stop-color="#e2461a"/><stop offset="1" stop-color="#a0200c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="robots-wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a5a26"/><stop offset="1" stop-color="#5a2e10"/></linearGradient>
+  <filter id="robots-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="robots-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<defs><radialGradient id="robots-ground" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#1f7f86"/><stop offset="1" stop-color="#382039"/></radialGradient></defs>
+<ellipse cx="340" cy="300" rx="336" ry="62" fill="#3a1f0a"/>
+<ellipse cx="340" cy="294" rx="330" ry="58" fill="url(#robots-ground)"/>
+<ellipse cx="340" cy="256" rx="245" ry="9" fill="#000" opacity="0.28" filter="url(#robots-soft)"/>
+<g transform="translate(158 118) scale(0.62)"><g class="">
+<rect x="-47" y="177" width="28" height="42" rx="4" fill="url(#robots-brass)"/>
+<rect x="-57" y="201" width="48" height="20" rx="4" fill="#25335e"/>
+<rect x="-101" y="111" width="26" height="62" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="-88" cy="171" rx="17" ry="17" fill="#f48238"/>
+<rect x="19" y="177" width="28" height="42" rx="4" fill="url(#robots-brass)"/>
+<rect x="9" y="201" width="48" height="20" rx="4" fill="#25335e"/>
+<rect x="75" y="111" width="26" height="62" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="88" cy="171" rx="17" ry="17" fill="#f48238"/>
+<rect x="-70" y="93" width="140" height="96" rx="18" fill="#f48238"/>
+<rect x="-49" y="122" width="98" height="40" rx="4" fill="#25335e"/>
+<g class="ws-bulb" style="--on:0.00s;--tw:1.53s"><circle cx="-28.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="-28.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.05s;--tw:3.28s"><circle cx="0.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="0.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.10s;--tw:3.13s"><circle cx="28.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="28.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g transform=""><g class="ws-bob">
+<rect x="-4" y="-12" width="8" height="38" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="0" cy="-11" rx="10" ry="10" fill="#c8212b"/>
+<rect x="-83" y="14" width="166" height="96" rx="24" fill="#f48238"/>
+<rect x="-65" y="29" width="130" height="51" rx="19" fill="#25335e"/>
+<g class="ws-bulb" style="--on:-0.00s;--tw:1.81s"><circle cx="-31.0" cy="54.0" r="36.4" fill="url(#robots-halo)"/><circle cx="-31.0" cy="54.0" r="14.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.10s;--tw:2.49s"><circle cx="31.0" cy="54.0" r="36.4" fill="url(#robots-halo)"/><circle cx="31.0" cy="54.0" r="14.0" fill="url(#robots-bulb)"/></g>
+<rect x="-28" y="89" width="56" height="7" rx="4" fill="#f7ecd2"/>
+</g></g>
+</g></g>
+<g transform="translate(522 118) scale(0.62)"><g class="">
+<rect x="-47" y="177" width="28" height="42" rx="4" fill="url(#robots-brass)"/>
+<rect x="-57" y="201" width="48" height="20" rx="4" fill="#25335e"/>
+<rect x="-101" y="111" width="26" height="62" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="-88" cy="171" rx="17" ry="17" fill="#c8212b"/>
+<rect x="19" y="177" width="28" height="42" rx="4" fill="url(#robots-brass)"/>
+<rect x="9" y="201" width="48" height="20" rx="4" fill="#25335e"/>
+<rect x="75" y="111" width="26" height="62" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="88" cy="171" rx="17" ry="17" fill="#c8212b"/>
+<rect x="-70" y="93" width="140" height="96" rx="18" fill="#c8212b"/>
+<rect x="-49" y="122" width="98" height="40" rx="4" fill="#25335e"/>
+<g class="ws-bulb" style="--on:0.00s;--tw:2.28s"><circle cx="-28.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="-28.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.05s;--tw:2.81s"><circle cx="0.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="0.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.10s;--tw:3.19s"><circle cx="28.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="28.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g transform=""><g class="ws-bob">
+<rect x="-4" y="-12" width="8" height="38" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="0" cy="-11" rx="10" ry="10" fill="#c8212b"/>
+<rect x="-83" y="14" width="166" height="96" rx="24" fill="#c8212b"/>
+<rect x="-65" y="29" width="130" height="51" rx="19" fill="#25335e"/>
+<g class="ws-bulb" style="--on:-0.00s;--tw:1.43s"><circle cx="-31.0" cy="54.0" r="36.4" fill="url(#robots-halo)"/><circle cx="-31.0" cy="54.0" r="14.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.10s;--tw:1.37s"><circle cx="31.0" cy="54.0" r="36.4" fill="url(#robots-halo)"/><circle cx="31.0" cy="54.0" r="14.0" fill="url(#robots-bulb)"/></g>
+<rect x="-28" y="89" width="56" height="7" rx="4" fill="#f7ecd2"/>
+</g></g>
+</g></g>
+<g transform="translate(340 36) scale(0.99)"><g class="">
+<rect x="-47" y="177" width="28" height="42" rx="4" fill="url(#robots-brass)"/>
+<rect x="-57" y="201" width="48" height="20" rx="4" fill="#25335e"/>
+<rect x="-101" y="111" width="26" height="62" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="-88" cy="171" rx="17" ry="17" fill="#56b7b0"/>
+<rect x="19" y="177" width="28" height="42" rx="4" fill="url(#robots-brass)"/>
+<rect x="9" y="201" width="48" height="20" rx="4" fill="#25335e"/>
+<rect x="75" y="111" width="26" height="62" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="88" cy="171" rx="17" ry="17" fill="#56b7b0"/>
+<rect x="-70" y="93" width="140" height="96" rx="18" fill="#56b7b0"/>
+<rect x="-49" y="122" width="98" height="40" rx="4" fill="#25335e"/>
+<g class="ws-bulb" style="--on:0.00s;--tw:3.21s"><circle cx="-28.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="-28.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.05s;--tw:2.29s"><circle cx="0.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="0.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.10s;--tw:3.12s"><circle cx="28.0" cy="142.0" r="20.8" fill="url(#robots-halo)"/><circle cx="28.0" cy="142.0" r="8.0" fill="url(#robots-bulb)"/></g>
+<g transform=""><g class="ws-bob">
+<rect x="-4" y="-12" width="8" height="38" rx="4" fill="url(#robots-brass)"/>
+<ellipse cx="0" cy="-11" rx="10" ry="10" fill="#c8212b"/>
+<rect x="-83" y="14" width="166" height="96" rx="24" fill="#56b7b0"/>
+<rect x="-65" y="29" width="130" height="51" rx="19" fill="#25335e"/>
+<g class="ws-bulb" style="--on:-0.00s;--tw:1.20s"><circle cx="-31.0" cy="54.0" r="36.4" fill="url(#robots-halo)"/><circle cx="-31.0" cy="54.0" r="14.0" fill="url(#robots-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.10s;--tw:2.37s"><circle cx="31.0" cy="54.0" r="36.4" fill="url(#robots-halo)"/><circle cx="31.0" cy="54.0" r="14.0" fill="url(#robots-bulb)"/></g>
+<rect x="-28" y="89" width="56" height="7" rx="4" fill="#f7ecd2"/>
+</g></g>
+</g></g>
+<rect x="67" y="279.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.16s;--tw:3.09s"><circle cx="70.0" cy="277.0" r="7.8" fill="url(#robots-halo)"/><circle cx="70.0" cy="277.0" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="112" y="281.6" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.24s;--tw:1.99s"><circle cx="115.0" cy="279.6" r="7.8" fill="url(#robots-halo)"/><circle cx="115.0" cy="279.6" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="157" y="284.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.31s;--tw:3.78s"><circle cx="160.0" cy="282.0" r="7.8" fill="url(#robots-halo)"/><circle cx="160.0" cy="282.0" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="202" y="286.1" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.38s;--tw:3.75s"><circle cx="205.0" cy="284.1" r="7.8" fill="url(#robots-halo)"/><circle cx="205.0" cy="284.1" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="247" y="287.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.45s;--tw:1.73s"><circle cx="250.0" cy="285.7" r="7.8" fill="url(#robots-halo)"/><circle cx="250.0" cy="285.7" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="292" y="288.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.53s;--tw:1.79s"><circle cx="295.0" cy="286.7" r="7.8" fill="url(#robots-halo)"/><circle cx="295.0" cy="286.7" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="337" y="289.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.60s;--tw:3.10s"><circle cx="340.0" cy="287.0" r="7.8" fill="url(#robots-halo)"/><circle cx="340.0" cy="287.0" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="382" y="288.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.67s;--tw:4.13s"><circle cx="385.0" cy="286.7" r="7.8" fill="url(#robots-halo)"/><circle cx="385.0" cy="286.7" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="427" y="287.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.75s;--tw:2.86s"><circle cx="430.0" cy="285.7" r="7.8" fill="url(#robots-halo)"/><circle cx="430.0" cy="285.7" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="472" y="286.1" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.82s;--tw:2.54s"><circle cx="475.0" cy="284.1" r="7.8" fill="url(#robots-halo)"/><circle cx="475.0" cy="284.1" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="517" y="284.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.89s;--tw:3.10s"><circle cx="520.0" cy="282.0" r="7.8" fill="url(#robots-halo)"/><circle cx="520.0" cy="282.0" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="562" y="281.6" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.96s;--tw:2.23s"><circle cx="565.0" cy="279.6" r="7.8" fill="url(#robots-halo)"/><circle cx="565.0" cy="279.6" r="3.0" fill="url(#robots-bulb)"/></g>
+<rect x="607" y="279.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:1.04s;--tw:2.77s"><circle cx="610.0" cy="277.0" r="7.8" fill="url(#robots-halo)"/><circle cx="610.0" cy="277.0" r="3.0" fill="url(#robots-bulb)"/></g>
+</svg>

@@ -2,3 +2,5 @@
 # Level answers are always allowed automatically; add other words here
 # when a real, familiar word is rejected.
 SEAGULL
+DROID
+PICKAXE

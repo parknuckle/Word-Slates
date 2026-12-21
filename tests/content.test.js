@@ -44,8 +44,8 @@ test('levels 1-6 match the content sheet, in order', () => {
   });
 });
 
-test('26 levels, numbered in order, each with a different mystery', () => {
-  assert.equal(levels.length, 26);
+test('36 levels, numbered in order, each with a different mystery', () => {
+  assert.equal(levels.length, 36);
   levels.forEach((lv, i) => assert.equal(lv.number, i + 1, lv.id));
   assert.equal(new Set(levels.map((lv) => lv.mystery)).size, levels.length);
   assert.equal(new Set(levels.map((lv) => lv.id)).size, levels.length);
@@ -123,10 +123,10 @@ test('six-letter answers pay more than five-letter ones', () => {
   assert.ok(solve(3) > solve(0)); // TICKET vs RIDES, both first try
 });
 
-test('levels 17-26 use fresh dictionary words and distinct reveal scenes', () => {
+test('levels 17-36 use fresh dictionary words and distinct reveal scenes', () => {
   const answers = new Set(levels.slice(0, 16).flatMap(l => l.words.map(w => w.answer)));
   const scenes = new Set(levels.slice(0, 16).map(l => l.reveal.world));
-  for (const level of levels.slice(16, 26)) {
+  for (const level of levels.slice(16)) {
     assert.equal(scenes.has(level.reveal.world), false, level.id);
     scenes.add(level.reveal.world);
     for (const { answer } of level.words) {

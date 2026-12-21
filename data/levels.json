@@ -1378,6 +1378,536 @@
     "world": "assets/themes/railway/world.svg",
     "title": "RAILWAY UNLOCKED!"
    }
+  },
+  {
+   "id": "picnic-1",
+   "number": 27,
+   "mystery": "PICNIC",
+   "category": "Picnic",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "GRASS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "soft place to sit"
+    },
+    {
+     "answer": "GRAPES",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 2,
+     "note": "fruit to share"
+    },
+    {
+     "answer": "LUNCH",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "midday meal"
+    },
+    {
+     "answer": "BLANKET",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 4,
+     "note": "spread on the ground"
+    },
+    {
+     "answer": "BASKET",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 5,
+     "note": "wicker carrier"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/picnic/world.svg",
+    "title": "PICNIC UNLOCKED!"
+   }
+  },
+  {
+   "id": "sailing-1",
+   "number": 28,
+   "mystery": "SAILING",
+   "category": "Sailing",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "BREEZE",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 1,
+     "note": "source of power"
+    },
+    {
+     "answer": "KNOTS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "measure of speed"
+    },
+    {
+     "answer": "ROPES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "lines on deck"
+    },
+    {
+     "answer": "RUDDER",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 4,
+     "note": "steering blade"
+    },
+    {
+     "answer": "YACHT",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 4,
+     "association": 5,
+     "note": "boat under canvas"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/sailing/world.svg",
+    "title": "SAILING UNLOCKED!"
+   }
+  },
+  {
+   "id": "school-1",
+   "number": 29,
+   "mystery": "SCHOOL",
+   "category": "School",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "BELLS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "mark the day"
+    },
+    {
+     "answer": "DESKS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "seats in rows"
+    },
+    {
+     "answer": "CHALK",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "board writing stick"
+    },
+    {
+     "answer": "PUPIL",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 4,
+     "note": "learner"
+    },
+    {
+     "answer": "TEACHER",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 5,
+     "note": "leads the class"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/school/world.svg",
+    "title": "SCHOOL UNLOCKED!"
+   }
+  },
+  {
+   "id": "autumn-1",
+   "number": 30,
+   "mystery": "AUTUMN",
+   "category": "Autumn",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "CRISP",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "cool air"
+    },
+    {
+     "answer": "APPLES",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 2,
+     "note": "orchard crop"
+    },
+    {
+     "answer": "ACORN",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "oak seed"
+    },
+    {
+     "answer": "RAKING",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 4,
+     "note": "yard chore"
+    },
+    {
+     "answer": "LEAVES",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 5,
+     "note": "turn bright colors"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/autumn/world.svg",
+    "title": "AUTUMN UNLOCKED!"
+   }
+  },
+  {
+   "id": "pizza-1",
+   "number": 31,
+   "mystery": "PIZZA",
+   "category": "Pizza",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "SLICE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "triangular serving"
+    },
+    {
+     "answer": "DOUGH",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "stretchy base"
+    },
+    {
+     "answer": "SAUCE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "tomato layer"
+    },
+    {
+     "answer": "CHEESE",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 4,
+     "note": "melty topping"
+    },
+    {
+     "answer": "CRUST",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "outer edge"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/pizza/world.svg",
+    "title": "PIZZA UNLOCKED!"
+   }
+  },
+  {
+   "id": "robots-1",
+   "number": 32,
+   "mystery": "ROBOTS",
+   "category": "Robots",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "STEEL",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "metal casing"
+    },
+    {
+     "answer": "WIRES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "carry signals"
+    },
+    {
+     "answer": "GEARS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "meshing wheels"
+    },
+    {
+     "answer": "SENSOR",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 4,
+     "note": "detects surroundings"
+    },
+    {
+     "answer": "DROID",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 4,
+     "association": 5,
+     "note": "mechanical helper"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/robots/world.svg",
+    "title": "ROBOTS UNLOCKED!"
+   }
+  },
+  {
+   "id": "wedding-1",
+   "number": 33,
+   "mystery": "WEDDING",
+   "category": "Wedding",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "GUESTS",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 1,
+     "note": "invited friends"
+    },
+    {
+     "answer": "AISLE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 4,
+     "association": 2,
+     "note": "walkway"
+    },
+    {
+     "answer": "RINGS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "exchanged bands"
+    },
+    {
+     "answer": "GROOM",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 4,
+     "note": "one partner"
+    },
+    {
+     "answer": "BRIDE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "partner with a bouquet"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/wedding/world.svg",
+    "title": "WEDDING UNLOCKED!"
+   }
+  },
+  {
+   "id": "mining-1",
+   "number": 34,
+   "mystery": "MINING",
+   "category": "Mining",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "ROCKS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "broken stone"
+    },
+    {
+     "answer": "HELMET",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 2,
+     "note": "head protection"
+    },
+    {
+     "answer": "SHAFT",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 4,
+     "association": 3,
+     "note": "deep passage"
+    },
+    {
+     "answer": "PICKAXE",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 4,
+     "note": "rock breaking tool"
+    },
+    {
+     "answer": "MINER",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 5,
+     "note": "worker below ground"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/mining/world.svg",
+    "title": "MINING UNLOCKED!"
+   }
+  },
+  {
+   "id": "storm-1",
+   "number": 35,
+   "mystery": "STORM",
+   "category": "Storm",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "WINDS",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "moving air"
+    },
+    {
+     "answer": "SHELTER",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 2,
+     "note": "safe place"
+    },
+    {
+     "answer": "CLOUDS",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 3,
+     "note": "darken overhead"
+    },
+    {
+     "answer": "FLASH",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 2,
+     "association": 4,
+     "note": "lights the sky"
+    },
+    {
+     "answer": "THUNDER",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 5,
+     "note": "rumble after lightning"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/storm/world.svg",
+    "title": "STORM UNLOCKED!"
+   }
+  },
+  {
+   "id": "baseball-1",
+   "number": 36,
+   "mystery": "BASEBALL",
+   "category": "Baseball",
+   "status": "draft",
+   "words": [
+    {
+     "answer": "BENCH",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 1,
+     "note": "waiting players"
+    },
+    {
+     "answer": "GLOVE",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 2,
+     "note": "catching gear"
+    },
+    {
+     "answer": "BASES",
+     "letters": 5,
+     "points": 100,
+     "difficulty": 3,
+     "association": 3,
+     "note": "four stops"
+    },
+    {
+     "answer": "INNING",
+     "letters": 6,
+     "points": 150,
+     "difficulty": 3,
+     "association": 4,
+     "note": "part of a game"
+    },
+    {
+     "answer": "PITCHER",
+     "letters": 7,
+     "points": 200,
+     "difficulty": 3,
+     "association": 5,
+     "note": "throws from the mound"
+    }
+   ],
+   "reveal": {
+    "world": "assets/themes/baseball/world.svg",
+    "title": "BASEBALL UNLOCKED!"
+   }
   }
  ]
 }

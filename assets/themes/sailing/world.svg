@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" role="img" aria-label="Sailing miniature">
+<defs>
+  <linearGradient id="sailing-round" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="sailing-roof" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+  <linearGradient id="sailing-brass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#e2a83a"/><stop offset="1" stop-color="#8a5a14"/></linearGradient>
+  <linearGradient id="sailing-brassH" x1="0" x2="1"><stop offset="0" stop-color="#8a5a14"/><stop offset=".5" stop-color="#ffe29a"/><stop offset="1" stop-color="#8a5a14"/></linearGradient>
+  <radialGradient id="sailing-glow" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#ffb43a"/><stop offset="1" stop-color="#5a1a08"/></radialGradient>
+  <radialGradient id="sailing-bulb" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fffdf0"/><stop offset=".45" stop-color="#ffe27a"/><stop offset="1" stop-color="#e08a12"/></radialGradient>
+  <radialGradient id="sailing-halo" r="50%"><stop offset="0" stop-color="#ffd76a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sailing-fire" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#fff6c0"/><stop offset=".4" stop-color="#ffb52e"/><stop offset=".8" stop-color="#e2461a"/><stop offset="1" stop-color="#a0200c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sailing-wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a5a26"/><stop offset="1" stop-color="#5a2e10"/></linearGradient>
+  <filter id="sailing-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="sailing-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<defs><radialGradient id="sailing-ground" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#1f7f86"/><stop offset="1" stop-color="#382039"/></radialGradient></defs>
+<ellipse cx="340" cy="300" rx="336" ry="62" fill="#3a1f0a"/>
+<ellipse cx="340" cy="294" rx="330" ry="58" fill="url(#sailing-ground)"/>
+<ellipse cx="340" cy="256" rx="245" ry="9" fill="#000" opacity="0.28" filter="url(#sailing-soft)"/>
+<g transform="translate(145 94)"><g class="ws-bob">
+<ellipse cx="-27" cy="0" rx="18" ry="15" fill="#f7ecd2"/>
+<ellipse cx="0" cy="-10" rx="29" ry="25" fill="#f7ecd2"/>
+<ellipse cx="28" cy="0" rx="16" ry="15" fill="#f7ecd2"/>
+</g></g>
+<g transform="translate(507 60)"><g class="ws-bob">
+<ellipse cx="-27" cy="0" rx="18" ry="15" fill="#f7ecd2"/>
+<ellipse cx="0" cy="-10" rx="29" ry="25" fill="#f7ecd2"/>
+<ellipse cx="28" cy="0" rx="16" ry="15" fill="#f7ecd2"/>
+</g></g>
+<g transform=""><g class="ws-bob">
+<rect x="332" y="24" width="9" height="190" rx="4" fill="url(#sailing-wood)"/>
+<path d="M341 24 l70 11 -70 18Z" fill="#c8212b" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M325 35 L165 184 H325Z" fill="#f7ecd2" stroke="#e7b43c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351 63 Q454 96 497 182 H351Z" fill="#56b7b0" stroke="#f7ecd2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M179 169 L204 146 H325 V169Z" fill="#c8212b" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M127 197 H542 L485 249 H186Z" fill="#25335e" stroke="#e7b43c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="ws-bulb" style="--on:0.38s;--tw:1.90s"><circle cx="202.0" cy="218.0" r="15.6" fill="url(#sailing-halo)"/><circle cx="202.0" cy="218.0" r="6.0" fill="url(#sailing-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.45s;--tw:3.68s"><circle cx="247.0" cy="218.0" r="15.6" fill="url(#sailing-halo)"/><circle cx="247.0" cy="218.0" r="6.0" fill="url(#sailing-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.52s;--tw:3.56s"><circle cx="292.0" cy="218.0" r="15.6" fill="url(#sailing-halo)"/><circle cx="292.0" cy="218.0" r="6.0" fill="url(#sailing-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.60s;--tw:2.41s"><circle cx="337.0" cy="218.0" r="15.6" fill="url(#sailing-halo)"/><circle cx="337.0" cy="218.0" r="6.0" fill="url(#sailing-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.67s;--tw:3.06s"><circle cx="382.0" cy="218.0" r="15.6" fill="url(#sailing-halo)"/><circle cx="382.0" cy="218.0" r="6.0" fill="url(#sailing-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.74s;--tw:3.02s"><circle cx="427.0" cy="218.0" r="15.6" fill="url(#sailing-halo)"/><circle cx="427.0" cy="218.0" r="6.0" fill="url(#sailing-bulb)"/></g>
+<g class="ws-bulb" style="--on:0.81s;--tw:3.58s"><circle cx="472.0" cy="218.0" r="15.6" fill="url(#sailing-halo)"/><circle cx="472.0" cy="218.0" r="6.0" fill="url(#sailing-bulb)"/></g>
+</g></g>
+<path d="M70 245 q17 -14 34 0 t34 0" fill="none" stroke="#56b7b0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M138 245 q17 -14 34 0 t34 0" fill="none" stroke="#56b7b0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 245 q17 -14 34 0 t34 0" fill="none" stroke="#56b7b0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274 245 q17 -14 34 0 t34 0" fill="none" stroke="#56b7b0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 245 q17 -14 34 0 t34 0" fill="none" stroke="#56b7b0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410 245 q17 -14 34 0 t34 0" fill="none" stroke="#56b7b0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M478 245 q17 -14 34 0 t34 0" fill="none" stroke="#56b7b0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M546 245 q17 -14 34 0 t34 0" fill="none" stroke="#56b7b0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="67" y="279.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.16s;--tw:3.26s"><circle cx="70.0" cy="277.0" r="7.8" fill="url(#sailing-halo)"/><circle cx="70.0" cy="277.0" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="112" y="281.6" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.24s;--tw:1.66s"><circle cx="115.0" cy="279.6" r="7.8" fill="url(#sailing-halo)"/><circle cx="115.0" cy="279.6" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="157" y="284.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.31s;--tw:1.58s"><circle cx="160.0" cy="282.0" r="7.8" fill="url(#sailing-halo)"/><circle cx="160.0" cy="282.0" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="202" y="286.1" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.38s;--tw:3.59s"><circle cx="205.0" cy="284.1" r="7.8" fill="url(#sailing-halo)"/><circle cx="205.0" cy="284.1" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="247" y="287.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.45s;--tw:2.69s"><circle cx="250.0" cy="285.7" r="7.8" fill="url(#sailing-halo)"/><circle cx="250.0" cy="285.7" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="292" y="288.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.53s;--tw:3.56s"><circle cx="295.0" cy="286.7" r="7.8" fill="url(#sailing-halo)"/><circle cx="295.0" cy="286.7" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="337" y="289.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.60s;--tw:1.81s"><circle cx="340.0" cy="287.0" r="7.8" fill="url(#sailing-halo)"/><circle cx="340.0" cy="287.0" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="382" y="288.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.67s;--tw:2.94s"><circle cx="385.0" cy="286.7" r="7.8" fill="url(#sailing-halo)"/><circle cx="385.0" cy="286.7" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="427" y="287.7" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.75s;--tw:3.68s"><circle cx="430.0" cy="285.7" r="7.8" fill="url(#sailing-halo)"/><circle cx="430.0" cy="285.7" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="472" y="286.1" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.82s;--tw:2.57s"><circle cx="475.0" cy="284.1" r="7.8" fill="url(#sailing-halo)"/><circle cx="475.0" cy="284.1" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="517" y="284.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.89s;--tw:4.36s"><circle cx="520.0" cy="282.0" r="7.8" fill="url(#sailing-halo)"/><circle cx="520.0" cy="282.0" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="562" y="281.6" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:0.96s;--tw:4.33s"><circle cx="565.0" cy="279.6" r="7.8" fill="url(#sailing-halo)"/><circle cx="565.0" cy="279.6" r="3.0" fill="url(#sailing-bulb)"/></g>
+<rect x="607" y="279.0" width="6" height="10" fill="#4a2c0e"/>
+<g class="ws-bulb" style="--on:1.04s;--tw:2.31s"><circle cx="610.0" cy="277.0" r="7.8" fill="url(#sailing-halo)"/><circle cx="610.0" cy="277.0" r="3.0" fill="url(#sailing-bulb)"/></g>
+</svg>
