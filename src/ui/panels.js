@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 
 export function createPanels(audio) {
   const overlay = $('overlay');
-  const panels = { menu: $('p-menu'), settings: $('p-settings'), howto: $('p-howto') };
+  const panels = { transfer: $('p-transfer'), menu: $('p-menu'), settings: $('p-settings'), howto: $('p-howto') };
   let current = null;
   let returnTo = null; // the panel How to Play goes back to
   let lastFocus = null;

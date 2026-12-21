@@ -48,3 +48,15 @@ test('totals carry over; bad numbers fall back to zero', () => {
   assert.deepEqual(S.totalsOf({ score: 900, coins: 61 }), { score: 900, coins: 61 });
   assert.deepEqual(S.totalsOf({ score: 'x', coins: -3 }), { score: 0, coins: 0 });
 });
+
+test('a transfer accepts partial play and rejects malformed guesses and other levels', () => {
+  const [st, my] = fresh();
+  L.selectWord(st, 0);
+  type(st, 'SIDES');
+  L.submit(st);
+  const data = S.snapshot(LEVEL, st, my);
+  assert.ok(S.validTransfer(data, LEVEL));
+  assert.equal(S.validTransfer(data, { ...LEVEL, id: 'other' }), false);
+  data.words[0].guesses[0].feedback.pop();
+  assert.equal(S.validTransfer(data, LEVEL), false);
+});

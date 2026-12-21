@@ -103,9 +103,24 @@ function backToBoard(flash) {
 // ---------- Mystery Bonus ----------
 // ---------- saved progress (this device only; never blocks play) ----------
 const SAVE_KEY = 'wordslates.progress.v1';
+let lastSave = null;
+let transferring = false;
+function writeProgress(value) {
+  const current = localStorage.getItem(SAVE_KEY);
+  if (current !== lastSave) throw Error('Another window saved a different game');
+  if (current === value) return;
+  localStorage.setItem(SAVE_KEY, value);
+  lastSave = value;
+}
 function persist() {
-  if (!state) return;
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE.snapshot(level, state, mystery))); } catch { /* storage full or blocked */ }
+  if (!state || transferring) return;
+  try {
+    writeProgress(JSON.stringify(SAVE.snapshot(level, state, mystery)));
+    $('save-alert').hidden = true;
+  } catch {
+    $('save-alert').textContent = 'Unable to save. Copy progress from Menu → Transfer progress before closing.';
+    $('save-alert').hidden = false;
+  }
   keepStorage();
 }
 // Ask the browser to keep this site's saved data rather than clearing it when
@@ -117,7 +132,10 @@ function keepStorage() {
   try { navigator.storage?.persist?.().catch(() => {}); } catch { /* not supported */ }
 }
 function loadSave() {
-  try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch { return null; }
+  try {
+    lastSave = localStorage.getItem(SAVE_KEY);
+    return JSON.parse(lastSave || 'null');
+  } catch { return null; }
 }
 
 function renderMystery() {
@@ -193,7 +211,7 @@ function showComplete() {
  * Start level i (0-based). Score and coins carry over from the previous level;
  * a new game starts from zero.
  */
-function startLevel(i, totals = { score: 0, coins: STARTING_COINS }) {
+function startLevel(i, totals = { score: 0, coins: STARTING_COINS }, restoring = false) {
   levelIndex = Math.max(0, Math.min(levels.length - 1, i));
   level = levels[levelIndex];
   state = L.createLevelState(level, totals);
@@ -210,7 +228,7 @@ function startLevel(i, totals = { score: 0, coins: STARTING_COINS }) {
   renderMystery();
   renderMain();
   show('main');
-  persist();
+  if (!restoring) persist();
 }
 
 function newGame() { startLevel(0); }
@@ -458,7 +476,7 @@ async function start() {
 function resume(saved) {
   const i = saved ? levels.findIndex((lv) => lv.id === saved.levelId) : -1;
   if (i < 0) { startLevel(0); return; }
-  startLevel(i, SAVE.totalsOf(saved));
+  startLevel(i, SAVE.totalsOf(saved), true);
   if (!SAVE.apply(saved, level, state, mystery)) return; // content changed: level starts fresh
   persist();
   if (mystery.status !== 'open') {
@@ -476,3 +494,28 @@ function resume(saved) {
 addEventListener('pagehide', persist);
 document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
 start();
+
+// A home-screen app can have a separate save from the browser that installed it.
+const transferResult = $('transfer-result');
+$('copy-game').onclick = async () => {
+  try {
+    const data = JSON.stringify(SAVE.snapshot(level, state, mystery));
+    await navigator.clipboard.writeText('Wordslates-' + btoa(data));
+    transferResult.textContent = 'Level ' + level.number + ' copied.';
+  } catch { transferResult.textContent = 'Could not copy. Allow clipboard access and try again.'; }
+};
+$('restore-game').onclick = async () => {
+  try {
+    const text = (await navigator.clipboard.readText()).trim();
+    if (!text.startsWith('Wordslates-') || text.length > 30000) throw Error();
+    const saved = JSON.parse(atob(text.slice('Wordslates-'.length)));
+    const target = levels.find(l => l.id === saved.levelId);
+    if (!target || !SAVE.validTransfer(saved, target)) throw Error();
+    if (!confirm('Replace this game with Level ' + target.number + ' and ' + saved.score + ' points?')) return;
+    writeProgress(JSON.stringify(saved));
+    transferring = true;
+    location.reload();
+  } catch {
+    transferResult.textContent = 'Could not restore. Copy a valid game, allow paste and try again.';
+  }
+};

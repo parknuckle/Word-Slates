@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#1a0c08">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/img/icon-192.png">
   <title>Wordslates</title>
   <meta name="claude:search" content="Wordslates is a portrait mobile word puzzle game. Pick a hidden word from a carnival marquee board, then solve it on its own screen with Wordle-style wooden tiles: four guesses, plus two extra guesses you can buy with coins. Styled like a handcrafted wooden puzzle chest with gold trim, marquee bulbs and red velvet.">
   <link rel="preload" href="assets/fonts/bitter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -132,13 +134,26 @@
   <div id="overlay" class="overlay" hidden>
     <section id="p-menu" class="panel" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
       <h2 id="pm-title">Menu</h2>
+      <div id="offline-status" role="status">Preparing offline play…</div>
+      <p id="install-tip">On iPhone, use Safari’s Share menu to Add to Home Screen. Open the icon online once and wait for “Ready to play offline.”</p>
       <div class="pstack">
         <button class="pbtn green" data-open="howto">How to Play</button>
         <button class="pbtn gold" data-open="settings">Settings</button>
+        <button class="pbtn gold" data-open="transfer">Transfer progress</button>
         <button class="pbtn gold" data-close>Back to the game</button>
       </div>
     </section>
 
+    <section id="p-transfer" class="panel" role="dialog" aria-modal="true" aria-labelledby="transfer-title" hidden>
+      <h2 id="transfer-title">Transfer progress</h2>
+      Copy your game here, then open the other copy of Wordslates and choose Menu → Transfer progress → Restore from clipboard. You can also paste the backup into Notes for safekeeping.
+      <div class="pstack">
+        <button class="pbtn green" id="copy-game">Copy progress</button>
+        <button class="pbtn gold" id="restore-game">Restore from clipboard</button>
+        <div id="transfer-result" role="status"></div>
+        <button class="pbtn gold" data-open="menu">Back to menu</button>
+      </div>
+    </section>
     <section id="p-settings" class="panel" role="dialog" aria-modal="true" aria-labelledby="ps-title" hidden>
       <h2 id="ps-title">Settings</h2>
       <div class="group">
@@ -172,6 +187,9 @@
       </div>
     </section>
   </div>
+  <div id="offline-toast" role="status" hidden></div>
+  <div id="save-alert" role="alert" hidden></div>
+  <script type="module" src="src/offline.js"></script>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

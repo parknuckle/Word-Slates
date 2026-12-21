@@ -515,3 +515,14 @@ button:focus-visible, .row:focus-visible { outline: 4px solid #ffe08a; outline-o
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 2px 12px; border-radius: 12px; white-space: nowrap;
   font-size: 13px; color: #fbf0d0; background: #2a1208; box-shadow: inset 0 0 0 2px #e0a640; text-shadow: 0 1px 1px #000;
 }
+
+#offline-status, #transfer-result { color: #ffe29a; font-weight: bold; }
+#install-tip { font-size: 15px; line-height: 1.35; }
+#offline-toast, #save-alert {
+  position: fixed; z-index: 200; left: 50%; transform: translateX(-50%);
+  top: calc(env(safe-area-inset-top, 0px) + 12px); pointer-events: none;
+  width: max-content; max-width: 85vw; padding: 10px 16px; border-radius: 14px;
+  background: #163e24; color: #fff4d2; border: 2px solid #dfa744; text-align: center;
+  font: bold 15px/1.3 system-ui, sans-serif;
+}
+#save-alert { background: #791e15; }

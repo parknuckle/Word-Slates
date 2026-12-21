@@ -50,3 +50,19 @@ export function apply(saved, level, state, mystery) {
 export const totalsOf = (saved) => ({ score: num(saved?.score, 0), coins: num(saved?.coins, 0) });
 
 const num = (v, fallback) => (Number.isFinite(v) && v >= 0 ? v : fallback);
+
+export function validTransfer(data, level) {
+  const count = n => Number.isSafeInteger(n) && n >= 0;
+  const letters = (text, max) => typeof text === 'string' && /^[A-Z]*$/.test(text) && text.length <= max;
+  const m = data.mystery;
+  return data.v === 1 && data.levelId === level.id && count(data.score) && count(data.coins)
+    && m && count(m.triesUsed) && ['open', 'solved', 'missed'].includes(m.status)
+    && letters(m.input, level.mystery.length)
+    && Array.isArray(data.words) && data.words.length === level.words.length
+    && data.words.every((w, i) => w.answer === level.words[i].answer
+      && ['open', 'lost', 'solved'].includes(w.status) && count(w.bonus) && w.bonus <= 2
+      && letters(w.input, w.answer.length) && Array.isArray(w.guesses) && w.guesses.length <= 4 + w.bonus
+      && w.guesses.every(g => letters(g.letters, w.answer.length) && g.letters.length === w.answer.length
+        && Array.isArray(g.feedback) && g.feedback.length === w.answer.length
+        && g.feedback.every(f => ['correct', 'present', 'absent'].includes(f))));
+}

@@ -62,3 +62,11 @@ docs/                 checkpoint notes
 - [x] Levels 17-26 (draft) add Bakery, Desert, Music, Airport, Fishing, Library, Volcano, Cinema, Bowling and Railway. Regenerate their miniature worlds with `python tools/themes/worlds_17_26.py`.
 - [ ] Final rewards and retry policy
 - [ ] Checkpoint 6: device testing
+
+## Install and play offline
+
+Open the HTTPS game URL in Safari, choose Share → Add to Home Screen and keep Open as Web App enabled. Open the new icon while online and wait for “Ready to play offline” in Menu. Check by closing the game and reopening from the icon in airplane mode. Clearing site data or removing the app may erase local progress.
+
+To move a save, choose Menu → Transfer progress → Copy progress in the original game. In the installed app, choose Menu → Transfer progress → Restore from clipboard, allow paste and confirm the level. Keep the copied text in Notes for an independent backup. This is a manual transfer, with no account or background sync.
+
+After changing runtime files, run `node tools/offline.mjs` and commit the generated `offline-files.js`. Run `npm test` to check freshness. The service worker downloads the whole release before switching versions. To apply a pending update, close all Wordslates tabs and app windows and reopen the game.
